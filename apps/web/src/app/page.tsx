@@ -7,130 +7,175 @@ import {
   BarChart3,
   Building2,
   CheckCircle2,
+  FileSpreadsheet,
   GitBranch,
   Layers,
   Lock,
   Menu,
   ShieldCheck,
+  Sparkles,
+  Users,
   Workflow,
   X,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/components/Providers';
 
-const PREVIEW_STAGES = [
+const PIPELINE_STAGES = [
   {
     name: 'Qualification',
     probability: 15,
     deals: 12,
-    totalValue: '$540,000',
-    weightedValue: '$81,000',
-    sampleDeal: 'Kestrel EMEA Dealer Automation',
-    collaborators: ['David Okafor (Owner 80%)', 'Priya Nair (SE 20%)'],
+    gross: '$540,000',
+    weighted: '$81,000',
+    opportunity: 'Kestrel EMEA Dealer Automation',
+    team: ['David Okafor · Lead Owner (80%)', 'Priya Nair · Solutions Eng. (20%)'],
   },
   {
     name: 'Discovery',
     probability: 30,
     deals: 8,
-    totalValue: '$610,000',
-    weightedValue: '$183,000',
-    sampleDeal: 'Vanguard GxP Partner Portal',
-    collaborators: ['David Okafor (Owner 80%)', 'Marcus Chen (Sponsor 20%)'],
+    gross: '$610,000',
+    weighted: '$183,000',
+    opportunity: 'Vanguard GxP Partner Portal',
+    team: ['David Okafor · Lead Owner (80%)', 'Marcus Chen · Exec. Sponsor (20%)'],
   },
   {
     name: 'Solution Proposal',
     probability: 50,
     deals: 6,
-    totalValue: '$720,000',
-    weightedValue: '$360,000',
-    sampleDeal: 'Helios Multi-Region CRM Migration',
-    collaborators: ['Priya Nair (Owner 60%)', 'David Okafor (Co-Seller 40%)'],
+    gross: '$720,000',
+    weighted: '$360,000',
+    opportunity: 'Helios Multi-Region CRM Migration',
+    team: ['Priya Nair · Lead Owner (60%)', 'David Okafor · Co-Seller (40%)'],
   },
   {
     name: 'Security & Legal Review',
     probability: 75,
     deals: 4,
-    totalValue: '$495,000',
-    weightedValue: '$371,250',
-    sampleDeal: 'Northstar Global Fleet Rollout',
-    collaborators: ['Priya Nair (Owner 70%)', 'Marcus Chen (Sponsor 30%)'],
+    gross: '$495,000',
+    weighted: '$371,250',
+    opportunity: 'Northstar Global Fleet Telemetry',
+    team: ['Priya Nair · Lead Owner (70%)', 'Marcus Chen · Exec. Sponsor (30%)'],
   },
 ];
 
-const ROLES = [
+const PERSONAS = [
   {
-    role: 'Sales Representative',
-    scope: 'Pipeline execution, lead conversion & multi-rep deals',
-    detail:
-      'Manage owned leads, convert qualified prospects atomically into accounts and deals, and collaborate on shared opportunity teams.',
+    key: 'sales_rep',
+    title: 'Sales Representative',
+    badge: 'Territory & Deal Execution',
+    summary:
+      'Manage round-robin assigned leads, convert qualified prospects atomically into accounts and deals, and collaborate on shared opportunity teams.',
+    permissions: [
+      'Read/write owned leads, contacts, and collaborated deals',
+      'Move open pipeline stages with optimistic version checks',
+      'Sensitive tax IDs and deal margins masked server-side',
+    ],
   },
   {
-    role: 'Sales Manager',
-    scope: 'Team forecasting, velocity & quota visibility',
-    detail:
-      'Inspect weighted stage forecasts, sales velocity calculations, team sharing rules, and full deal audit trails across territories.',
+    key: 'sales_manager',
+    title: 'Sales Manager',
+    badge: 'Forecasting & Team Oversight',
+    summary:
+      'Inspect team pipeline conversion funnels, verify sales velocity assumptions, manage team sharing rules, and review immutable deal audit histories.',
+    permissions: [
+      'Full read/write visibility across team territories',
+      'Access weighted, committed, and closed-won forecasts',
+      'Reopen closed deals and inspect sensitive read audit trails',
+    ],
   },
   {
-    role: 'Marketing User',
-    scope: 'CSV import wizard, scoring & consent compliance',
-    detail:
-      'Upload lead sheets through Python FastAPI normalization, resolve duplicate candidates, and enforce opt-in/opt-out consent.',
+    key: 'marketing_user',
+    title: 'Marketing User',
+    badge: 'CSV Imports & Consent Governance',
+    summary:
+      'Upload lead batches through the Python FastAPI normalization wizard, resolve duplicate candidates, tune lead scoring, and enforce opt-in consent.',
+    permissions: [
+      'Run idempotent CSV import batches with validation reports',
+      'Capture external web leads with explicit marketing consent',
+      'Read-only access to accounts with financial fields redacted',
+    ],
   },
   {
-    role: 'Support User',
-    scope: 'Customer context, multi-company contacts & timelines',
-    detail:
-      'View company hierarchies, contact roles across multiple organizations, and complete activity logs with sensitive financial fields masked.',
+    key: 'support_user',
+    title: 'Support User',
+    badge: 'Account Context & Timelines',
+    summary:
+      'Trace every call, email, meeting, and follow-up across multi-company contacts while keeping commercial margins and private rep notes protected.',
+    permissions: [
+      'View multi-company contact roles and activity timelines',
+      'Create and resolve customer follow-up tasks',
+      'Restricted from internal margin percentages and tax IDs',
+    ],
   },
   {
-    role: 'CRM Administrator',
-    scope: 'RBAC, field-level policies & operational telemetry',
-    detail:
-      'Configure role permissions, field redaction policies, audit sensitive record reads, and monitor automation dead-letter queues.',
+    key: 'crm_admin',
+    title: 'CRM Administrator',
+    badge: 'RBAC, Policies & Telemetry',
+    summary:
+      'Configure role assignments, field-level redaction policies, team sharing rules, automation dead-letter recovery, and organization backup snapshots.',
+    permissions: [
+      'Full organizational control across all 12 CRM modules',
+      'Unmasked access to sensitive fields logged to audit_logs',
+      'Export backup snapshots and monitor Prometheus metrics',
+    ],
   },
+];
+
+const CORE_MODULES = [
+  { icon: Users, name: 'Many-to-Many Contacts', desc: 'Associate one contact across multiple companies with primary flags and distinct titles.' },
+  { icon: Layers, name: 'Collaborative Opportunities', desc: 'Assign multi-rep opportunity teams with enforced 100% revenue split caps.' },
+  { icon: FileSpreadsheet, name: 'Python CSV Import Wizard', desc: 'Normalize emails & phones, detect fuzzy duplicates, and commit idempotently.' },
+  { icon: BarChart3, name: 'FastAPI Sales Intelligence', desc: 'Reproducible sales velocity, stage conversion funnels, and weighted forecasts.' },
+  { icon: Workflow, name: 'Loop-Safe Automation', desc: 'Delayed follow-ups, exponential retries, DLQ recovery, and depth-3 loop guards.' },
+  { icon: GitBranch, name: 'Webhooks & Consent', desc: 'HMAC-SHA256 telephony webhooks, API-key lead capture, and opt-out enforcement.' },
 ];
 
 export default function HomePage() {
   const { user } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeStageIdx, setActiveStageIdx] = useState(3);
-  const activeStage = PREVIEW_STAGES[activeStageIdx];
+  const [stageIdx, setStageIdx] = useState(3);
+  const [personaIdx, setPersonaIdx] = useState(0);
+
+  const stage = PIPELINE_STAGES[stageIdx];
+  const persona = PERSONAS[personaIdx];
   const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 
   return (
-    <div className="min-h-screen bg-[#f7f6f2] text-[#141c1f]">
+    <div className="min-h-screen bg-[#f3f4f0] text-[#11181c]">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#e2dfd7] bg-[#f7f6f2]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 border-b border-[#e1e3dc] bg-[#f3f4f0]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <BrandMark className="h-8 w-8" />
-            <div className="flex flex-col">
-              <span className="text-base font-bold tracking-tight text-[#0c2d36]">
+          <Link href="/" className="flex items-center gap-3">
+            <BrandMark className="h-9 w-9" />
+            <div>
+              <div className="text-base font-extrabold tracking-tight text-[#11181c]">
                 ClientSphere
-              </span>
-              <span className="text-[11px] font-medium tracking-wide text-[#707d82]">
-                ENTERPRISE CRM
-              </span>
+              </div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#15803d]">
+                Revenue &amp; Pipeline OS
+              </div>
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#4a575c] md:flex">
-            <a href="#capabilities" className="transition hover:text-[#0f4c5c]">
-              Capabilities
+          <nav className="hidden items-center gap-7 text-sm font-semibold text-[#434e54] md:flex">
+            <a href="#modules" className="transition hover:text-[#11181c]">
+              Modules
             </a>
-            <a href="#roles" className="transition hover:text-[#0f4c5c]">
-              Roles &amp; Security
+            <a href="#relationships" className="transition hover:text-[#11181c]">
+              Data Model
             </a>
-            <a href="#architecture" className="transition hover:text-[#0f4c5c]">
-              Architecture
+            <a href="#roles" className="transition hover:text-[#11181c]">
+              User Roles
             </a>
             <a
               href={`${apiBase}/docs`}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-[#0f4c5c]"
+              className="transition hover:text-[#11181c]"
             >
-              OpenAPI Docs
+              API Docs
             </a>
           </nav>
 
@@ -138,24 +183,24 @@ export default function HomePage() {
             {user ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0f4c5c] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0a3540]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#11181c] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1f2930]"
               >
                 Open Workspace
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-[#22c55e]" />
               </Link>
             ) : (
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-semibold text-[#0c2d36] transition hover:bg-[#efede7]"
+                  className="rounded-lg px-3.5 py-2 text-sm font-semibold text-[#11181c] transition hover:bg-[#eaece6]"
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f4c5c] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#0a3540]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#15803d] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[#14532d]"
                 >
-                  Create Account
+                  Provision Account
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </>
@@ -165,48 +210,47 @@ export default function HomePage() {
           <button
             type="button"
             aria-label="Toggle navigation menu"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-[#e2dfd7] bg-white p-2 text-[#141c1f] md:hidden"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            className="inline-flex items-center justify-center rounded-lg border border-[#d6d9d0] bg-white p-2 text-[#11181c] md:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#e2dfd7] bg-white px-4 py-4 md:hidden">
-            <div className="flex flex-col gap-3 text-sm font-medium text-[#4a575c]">
-              <a href="#capabilities" onClick={() => setMobileMenuOpen(false)}>
-                Capabilities
+          <div className="border-t border-[#e1e3dc] bg-white px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-3 text-sm font-semibold text-[#434e54]">
+              <a href="#modules" onClick={() => setMobileMenuOpen(false)}>
+                Modules
+              </a>
+              <a href="#relationships" onClick={() => setMobileMenuOpen(false)}>
+                Data Model
               </a>
               <a href="#roles" onClick={() => setMobileMenuOpen(false)}>
-                Roles &amp; Security
-              </a>
-              <a href="#architecture" onClick={() => setMobileMenuOpen(false)}>
-                Architecture
+                User Roles
               </a>
               <a href={`${apiBase}/docs`} target="_blank" rel="noreferrer">
                 OpenAPI Docs
               </a>
-              <hr className="border-[#e2dfd7]" />
+              <hr className="border-[#e1e3dc]" />
               {user ? (
                 <Link
                   href="/dashboard"
-                  className="rounded-lg bg-[#0f4c5c] px-4 py-2.5 text-center font-semibold text-white"
+                  className="rounded-lg bg-[#11181c] px-4 py-2.5 text-center text-white"
                 >
                   Open Workspace
                 </Link>
               ) : (
-                <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <div className="grid grid-cols-2 gap-2.5">
                   <Link
                     href="/login"
-                    className="rounded-lg border border-[#e2dfd7] px-3 py-2 text-center font-semibold text-[#141c1f]"
+                    className="rounded-lg border border-[#d6d9d0] px-3 py-2 text-center text-[#11181c]"
                   >
                     Sign In
                   </Link>
                   <Link
                     href="/register"
-                    className="rounded-lg bg-[#0f4c5c] px-3 py-2 text-center font-semibold text-white"
+                    className="rounded-lg bg-[#15803d] px-3 py-2 text-center text-white"
                   >
                     Register
                   </Link>
@@ -218,141 +262,125 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pb-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#dfd9cd] bg-white px-3.5 py-1 text-xs font-semibold text-[#0f4c5c]">
-              <span className="h-2 w-2 rounded-full bg-[#c2610c]" />
-              Multi-Tenant CRM • FastAPI Intelligence • Audit-First
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d6d9d0] bg-white px-3.5 py-1 text-xs font-semibold text-[#11181c]">
+              <span className="h-2 w-2 rounded-full bg-[#15803d]" />
+              Enterprise CRM · Sales Intelligence · Workflow Engine
             </div>
 
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#0c2d36] sm:text-5xl lg:text-[3.25rem]">
-              Revenue operations built with{' '}
-              <span className="font-serif-display font-normal italic text-[#0f4c5c]">
-                relational rigor.
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#11181c] sm:text-5xl lg:text-[3.35rem]">
+              Pipeline precision,{' '}
+              <span className="font-serif-display font-medium italic text-[#15803d]">
+                engineered for auditability.
               </span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4a575c] sm:text-lg">
-              ClientSphere unifies lead scoring, many-to-many contact and company relationships,
-              collaborative sales pipelines, and idempotent workflow automation behind strict
-              server-side access control.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#434e54] sm:text-lg">
+              Manage leads, multi-company contacts, collaborative opportunity teams, sales
+              forecasting, and automated follow-ups on a modular Next.js, Express, PostgreSQL, and
+              Python FastAPI architecture.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href={user ? '/dashboard' : '/login'}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f4c5c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0a3540]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#11181c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1f2930]"
               >
-                {user ? 'Go to CRM Dashboard' : 'Sign In to Workspace'}
-                <ArrowRight className="h-4 w-4" />
+                {user ? 'Launch CRM Workspace' : 'Sign In to Workspace'}
+                <ArrowRight className="h-4 w-4 text-[#22c55e]" />
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center rounded-lg border border-[#d6d1c6] bg-white px-6 py-3 text-sm font-semibold text-[#141c1f] transition hover:border-[#0f4c5c] hover:text-[#0f4c5c]"
+                className="inline-flex items-center justify-center rounded-lg border border-[#cfd3c8] bg-white px-6 py-3 text-sm font-semibold text-[#11181c] transition hover:border-[#15803d] hover:text-[#15803d]"
               >
                 Create Organization Account
               </Link>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e2dfd7] pt-6">
+            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e1e3dc] pt-6">
               <div>
-                <dt className="text-xs font-medium text-[#707d82]">Access Control</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0c2d36]">5 Roles + Field Masking</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#687379]">
+                  RBAC Personas
+                </dt>
+                <dd className="mt-1 text-sm font-bold text-[#11181c]">5 Roles + Masking</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-[#707d82]">CSV Engine</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0c2d36]">2,500+ Rows/sec</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#687379]">
+                  FastAPI CSV
+                </dt>
+                <dd className="mt-1 font-mono-tabular text-sm font-bold text-[#15803d]">
+                  2,545 rows/sec
+                </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-[#707d82]">Data Integrity</dt>
-                <dd className="mt-1 text-sm font-bold text-[#0c2d36]">Optimistic Locks</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#687379]">
+                  Concurrency
+                </dt>
+                <dd className="mt-1 text-sm font-bold text-[#11181c]">Optimistic Locks</dd>
               </div>
             </dl>
           </div>
 
-          {/* Interactive Pipeline Preview Panel */}
+          {/* Hero Visual + Interactive Pipeline Control */}
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#dcd8ce] bg-white shadow-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e5dd] bg-[#fbfaf7] px-5 py-3.5">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#707d82]">
-                    Interactive Pipeline Snapshot
-                  </p>
-                  <p className="text-sm font-bold text-[#0c2d36]">
-                    Enterprise B2B Pipeline
-                  </p>
-                </div>
-                <span className="rounded-md bg-[#eef4f5] px-2.5 py-1 font-mono-tabular text-xs font-semibold text-[#0f4c5c]">
-                  {activeStage.probability}% Win Prob.
-                </span>
+            <div className="overflow-hidden rounded-2xl border border-[#d6d9d0] bg-white shadow-sm">
+              <div className="bg-[#11181c] p-3 sm:p-4">
+                <img
+                  src="/images/hero-workspace.svg"
+                  alt="ClientSphere sales velocity curve, pipeline Kanban stages, and multi-company relationship graph"
+                  className="h-auto w-full rounded-xl"
+                />
               </div>
 
               <div className="p-5">
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {PREVIEW_STAGES.map((stage, idx) => (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#687379]">
+                      Interactive Pipeline Snapshot
+                    </p>
+                    <p className="text-sm font-bold text-[#11181c]">{stage.opportunity}</p>
+                  </div>
+                  <span className="rounded-full bg-[#ecfdf3] px-3 py-1 font-mono-tabular text-xs font-bold text-[#15803d]">
+                    {stage.probability}% Win Prob.
+                  </span>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {PIPELINE_STAGES.map((s, idx) => (
                     <button
-                      key={stage.name}
+                      key={s.name}
                       type="button"
-                      onClick={() => setActiveStageIdx(idx)}
-                      className={`rounded-lg border px-3 py-2 text-left transition ${
-                        idx === activeStageIdx
-                          ? 'border-[#0f4c5c] bg-[#0f4c5c] text-white'
-                          : 'border-[#e2dfd7] bg-[#fbfaf7] text-[#4a575c] hover:border-[#0f4c5c]/50'
+                      onClick={() => setStageIdx(idx)}
+                      className={`rounded-lg border px-2.5 py-2 text-left transition ${
+                        idx === stageIdx
+                          ? 'border-[#11181c] bg-[#11181c] text-white'
+                          : 'border-[#e1e3dc] bg-[#f8f9f6] text-[#434e54] hover:border-[#15803d]'
                       }`}
                     >
-                      <div className="truncate text-xs font-semibold">{stage.name}</div>
+                      <div className="truncate text-[11px] font-bold">{s.name}</div>
                       <div
                         className={`mt-0.5 font-mono-tabular text-[11px] ${
-                          idx === activeStageIdx ? 'text-[#d9ebee]' : 'text-[#707d82]'
+                          idx === stageIdx ? 'text-[#86efac]' : 'text-[#687379]'
                         }`}
                       >
-                        {stage.deals} deals
+                        {s.weighted}
                       </div>
                     </button>
                   ))}
                 </div>
 
-                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[#ece9e1] bg-[#f9f8f4] p-4">
-                  <div>
-                    <div className="text-xs text-[#707d82]">Stage Gross Value</div>
-                    <div className="mt-1 font-mono-tabular text-xl font-bold text-[#141c1f]">
-                      {activeStage.totalValue}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-[#707d82]">Weighted Forecast</div>
-                    <div className="mt-1 font-mono-tabular text-xl font-bold text-[#0f4c5c]">
-                      {activeStage.weightedValue}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-4 rounded-xl border border-[#e2dfd7] p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#c2610c]">
-                        Active Opportunity Team
-                      </span>
-                      <h3 className="mt-0.5 text-sm font-bold text-[#141c1f]">
-                        {activeStage.sampleDeal}
-                      </h3>
-                    </div>
-                    <span className="rounded bg-[#fdf3ea] px-2 py-0.5 text-[11px] font-semibold text-[#c2610c]">
-                      M:N Split
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {stage.team.map((member) => (
+                    <span
+                      key={member}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#e1e3dc] bg-[#f8f9f6] px-2.5 py-1 text-xs font-medium text-[#434e54]"
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#15803d]" />
+                      {member}
                     </span>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {activeStage.collaborators.map((collab) => (
-                      <span
-                        key={collab}
-                        className="inline-flex items-center gap-1.5 rounded-md border border-[#e2dfd7] bg-[#fbfaf7] px-2.5 py-1 text-xs font-medium text-[#4a575c]"
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[#0f4c5c]" />
-                        {collab}
-                      </span>
-                    ))}
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -360,62 +388,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Capabilities Section */}
-      <section id="capabilities" className="border-t border-[#e2dfd7] bg-white py-16 lg:py-20">
+      {/* Core Modules Grid */}
+      <section id="modules" className="border-t border-[#e1e3dc] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#c2610c]">
-              Core Platform Modules
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#15803d]">
+              12 Core CRM Modules
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0c2d36] sm:text-3xl">
-              Every CRM workflow backed by verifiable backend rules
+            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#11181c] sm:text-3xl">
+              Every commercial workflow enforced by backend transactions
             </h2>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                icon: Building2,
-                title: 'Many-to-Many Contact Graph',
-                desc: 'Link a single contact across multiple companies with distinct role titles, departments, and primary indicators without duplicating records.',
-              },
-              {
-                icon: Layers,
-                title: 'Collaborative Pipeline Kanban',
-                desc: 'Drag-and-drop stage progression with optimistic version locking, closed-stage protections, and multi-rep revenue split caps.',
-              },
-              {
-                icon: BarChart3,
-                title: 'FastAPI Sales Intelligence',
-                desc: 'Python service delivering reproducible pipeline conversion funnels, sales velocity formulas, weighted forecasts, and explainable lead scores.',
-              },
-              {
-                icon: Workflow,
-                title: 'Loop-Safe Workflow Engine',
-                desc: 'Trigger tasks and email sandboxes automatically with idempotency keys, exponential retries, dead-letter recovery, and depth-3 loop guards.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'Field Masking & Audit Trail',
-                desc: 'Restrict sensitive tax IDs, personal phones, and deal margins by role while recording every unmasked read in immutable audit logs.',
-              },
-              {
-                icon: GitBranch,
-                title: 'Signed Webhooks & Consent',
-                desc: 'Verify inbound telephony webhooks with HMAC-SHA256 replay protection and enforce marketing consent opt-outs before outbound delivery.',
-              },
-            ].map((item) => {
-              const Icon = item.icon;
+            {CORE_MODULES.map((mod) => {
+              const Icon = mod.icon;
               return (
                 <div
-                  key={item.title}
-                  className="rounded-xl border border-[#e2dfd7] bg-[#fbfaf7] p-6 transition hover:border-[#0f4c5c]/40"
+                  key={mod.name}
+                  className="rounded-xl border border-[#e1e3dc] bg-[#f8f9f6] p-6 transition hover:border-[#15803d]/60"
                 >
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef4f5] text-[#0f4c5c]">
+                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#11181c] text-[#4ade80]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#0c2d36]">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4a575c]">{item.desc}</p>
+                  <h3 className="mt-4 text-base font-bold text-[#11181c]">{mod.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#434e54]">{mod.desc}</p>
                 </div>
               );
             })}
@@ -423,103 +420,155 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Roles Section */}
-      <section id="roles" className="border-t border-[#e2dfd7] bg-[#f7f6f2] py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#0f4c5c]">
-                Role-Based Access Control
+      {/* Many-to-Many Data Model & FastAPI Intelligence Visual Showcase */}
+      <section id="relationships" className="border-t border-[#e1e3dc] bg-[#f3f4f0] py-16 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="overflow-hidden rounded-2xl border border-[#d6d9d0] bg-white p-6">
+            <img
+              src="/images/relationship-graph.svg"
+              alt="Many-to-many contact to company and multi-rep opportunity team graph"
+              className="h-auto w-full rounded-xl"
+            />
+            <div className="mt-5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#b45309]">
+                <Building2 className="h-3.5 w-3.5" />
+                Domain Capstone Challenge
+              </div>
+              <h3 className="mt-1.5 text-xl font-bold text-[#11181c]">
+                Many-to-Many Contact &amp; Opportunity Graphs
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#434e54]">
+                A single contact can advise or lead multiple companies simultaneously via{' '}
+                <code className="rounded bg-[#eaece6] px-1.5 py-0.5 text-xs">contact_companies</code>
+                , while multiple representatives collaborate on shared opportunities with validated
+                split percentages and team visibility rules.
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0c2d36] sm:text-3xl">
-                Five organizational personas enforced at API and database boundaries
-              </h2>
             </div>
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f4c5c] hover:underline"
-            >
-              Sign in with your assigned role
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {ROLES.map((item) => (
-              <div
-                key={item.role}
-                className="flex flex-col justify-between rounded-xl border border-[#e2dfd7] bg-white p-5"
-              >
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c2610c]">
-                    <Lock className="h-3.5 w-3.5" />
-                    RBAC Persona
-                  </div>
-                  <h3 className="mt-2 text-base font-bold text-[#0c2d36]">{item.role}</h3>
-                  <p className="mt-1 text-xs font-medium text-[#0f4c5c]">{item.scope}</p>
-                  <p className="mt-3 text-xs leading-relaxed text-[#4a575c]">{item.detail}</p>
-                </div>
+          <div className="overflow-hidden rounded-2xl border border-[#d6d9d0] bg-white p-6">
+            <img
+              src="/images/intelligence-visual.svg"
+              alt="Stage conversion funnel and weighted revenue velocity visualization"
+              className="h-auto w-full rounded-xl"
+            />
+            <div className="mt-5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#15803d]">
+                <Sparkles className="h-3.5 w-3.5" />
+                Python FastAPI Intelligence
               </div>
-            ))}
+              <h3 className="mt-1.5 text-xl font-bold text-[#11181c]">
+                Explainable Scoring &amp; Reproducible Forecasting
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#434e54]">
+                Stateless Python FastAPI endpoints normalize CSV imports, detect duplicate
+                candidates, explain every point of a lead&apos;s 0–100 score, and compute sales
+                velocity while strictly excluding Closed-Lost opportunities from forecasts.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Architecture Strip */}
-      <section id="architecture" className="border-t border-[#e2dfd7] bg-[#0c2d36] py-16 text-white">
+      {/* Interactive 5-Role Business Users Section */}
+      <section id="roles" className="border-t border-[#e1e3dc] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-[#f2a666]">
-                Multi-Service Stack
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#15803d]">
+                Server-Side Access Control
               </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-                Clean service boundaries built for scale and auditability
+              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#11181c] sm:text-3xl">
+                Five organizational roles with field-level protection
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#c6d6da]">
-                Next.js handles responsive presentation; Express owns transactional CRM business
-                rules and RBAC; Python FastAPI isolates CSV parsing, scoring, and forecasting;
-                PostgreSQL serves as the authoritative system of record.
-              </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
-              {[
-                { label: 'Frontend', stack: 'Next.js App Router, TypeScript, Tailwind CSS, TanStack Query' },
-                { label: 'Core API & Worker', stack: 'Node.js, Express 5, Zod, JWT Rotation, BullMQ / Redis' },
-                { label: 'Intelligence Service', stack: 'Python 3, FastAPI, Pydantic, Explainable Scoring' },
-                { label: 'System of Record', stack: 'PostgreSQL Constraints, Transactions, Audit History' },
-              ].map((s) => (
-                <div
-                  key={s.label}
-                  className="rounded-xl border border-white/15 bg-white/5 p-4"
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#15803d] hover:underline"
+            >
+              Sign in with your role <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:grid-cols-12">
+            <div className="flex flex-col gap-2 lg:col-span-5">
+              {PERSONAS.map((item, idx) => (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setPersonaIdx(idx)}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition ${
+                    idx === personaIdx
+                      ? 'border-[#11181c] bg-[#11181c] text-white'
+                      : 'border-[#e1e3dc] bg-[#f8f9f6] text-[#11181c] hover:border-[#15803d]'
+                  }`}
                 >
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#f2a666]">
-                    {s.label}
+                  <div>
+                    <div className="text-sm font-bold">{item.title}</div>
+                    <div
+                      className={`text-xs ${
+                        idx === personaIdx ? 'text-[#86efac]' : 'text-[#687379]'
+                      }`}
+                    >
+                      {item.badge}
+                    </div>
                   </div>
-                  <div className="mt-1.5 text-sm font-medium text-white">{s.stack}</div>
-                </div>
+                  <Lock
+                    className={`h-4 w-4 shrink-0 ${
+                      idx === personaIdx ? 'text-[#f59e0b]' : 'text-[#687379]'
+                    }`}
+                  />
+                </button>
               ))}
+            </div>
+
+            <div className="rounded-2xl border border-[#d6d9d0] bg-[#f8f9f6] p-6 sm:p-8 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full bg-[#ecfdf3] px-3 py-1 text-xs font-bold text-[#15803d]">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                {persona.badge}
+              </div>
+              <h3 className="mt-4 text-2xl font-bold text-[#11181c]">{persona.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#434e54]">{persona.summary}</p>
+
+              <div className="mt-6 border-t border-[#e1e3dc] pt-5">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#687379]">
+                  Enforced Authorization Boundaries
+                </div>
+                <ul className="mt-3 space-y-2.5">
+                  {persona.permissions.map((perm) => (
+                    <li key={perm} className="flex items-start gap-2.5 text-sm text-[#11181c]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15803d]" />
+                      <span>{perm}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#e2dfd7] bg-[#f7f6f2] py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#707d82] sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 font-semibold text-[#0c2d36]">
-            <BrandMark className="h-5 w-5" />
-            ClientSphere Enterprise CRM
+      <footer className="border-t border-[#e1e3dc] bg-[#11181c] py-10 text-[#d4d8d2]">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <BrandMark className="h-7 w-7" />
+            <div>
+              <div className="text-sm font-bold text-white">ClientSphere Enterprise CRM</div>
+              <div className="text-xs text-[#9ca3af]">
+                Next.js · Express · PostgreSQL · Redis · FastAPI
+              </div>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link href="/login" className="hover:text-[#0f4c5c]">
+          <div className="flex flex-wrap items-center gap-6 text-xs font-semibold">
+            <Link href="/login" className="hover:text-white">
               Sign In
             </Link>
-            <Link href="/register" className="hover:text-[#0f4c5c]">
+            <Link href="/register" className="hover:text-white">
               Register
             </Link>
-            <a href={`${apiBase}/docs`} target="_blank" rel="noreferrer" className="hover:text-[#0f4c5c]">
-              Swagger API Docs
+            <a href={`${apiBase}/docs`} target="_blank" rel="noreferrer" className="hover:text-white">
+              OpenAPI Swagger
             </a>
           </div>
         </div>

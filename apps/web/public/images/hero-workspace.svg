@@ -1,0 +1,60 @@
+<svg viewBox="0 0 640 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="460" rx="20" fill="#11181C"/>
+  <!-- Subtle architectural grid -->
+  <g opacity="0.12" stroke="#E1E3DC" stroke-width="1">
+    <path d="M0 92H640M0 184H640M0 276H640M0 368H640"/>
+    <path d="M128 0V460M256 0V460M384 0V460M512 0V460"/>
+  </g>
+  <!-- Ambient emerald glow (subtle, controlled) -->
+  <circle cx="480" cy="120" r="140" fill="#15803D" opacity="0.16"/>
+  <circle cx="170" cy="360" r="110" fill="#D97706" opacity="0.10"/>
+
+  <!-- Main Revenue Velocity Card -->
+  <rect x="44" y="48" width="356" height="224" rx="14" fill="#1A242A" stroke="#2D3A42" stroke-width="1.5"/>
+  <circle cx="68" cy="72" r="5" fill="#22C55E"/>
+  <rect x="82" y="67" width="110" height="10" rx="5" fill="#37464F"/>
+  <rect x="296" y="65" width="80" height="14" rx="7" fill="#14532D"/>
+  <rect x="308" y="69" width="56" height="6" rx="3" fill="#4ADE80"/>
+
+  <!-- Velocity Curve -->
+  <path d="M68 228C112 222 138 176 184 170C230 164 252 128 298 118C334 110 356 96 376 86" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M68 228C112 222 138 176 184 170C230 164 252 128 298 118C334 110 356 96 376 86V242H68V228Z" fill="#22C55E" opacity="0.14"/>
+  <circle cx="184" cy="170" r="6" fill="#11181C" stroke="#22C55E" stroke-width="3"/>
+  <circle cx="298" cy="118" r="6" fill="#11181C" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="376" cy="86" r="6" fill="#22C55E"/>
+
+  <!-- Stage Columns (Kanban Card Motif) -->
+  <rect x="420" y="48" width="176" height="364" rx="14" fill="#F3F4F0"/>
+  <rect x="438" y="68" width="88" height="10" rx="5" fill="#11181C"/>
+  <rect x="438" y="86" width="54" height="7" rx="3.5" fill="#687379"/>
+
+  <!-- Kanban Deal Card 1 -->
+  <rect x="436" y="112" width="144" height="80" rx="10" fill="#FFFFFF" stroke="#D7DBD1" stroke-width="1.2"/>
+  <rect x="450" y="128" width="64" height="8" rx="4" fill="#15803D"/>
+  <rect x="450" y="144" width="112" height="7" rx="3.5" fill="#11181C" opacity="0.8"/>
+  <rect x="450" y="159" width="76" height="6" rx="3" fill="#9AA2A7"/>
+  <rect x="450" y="173" width="44" height="8" rx="4" fill="#FEF3C7"/>
+
+  <!-- Kanban Deal Card 2 -->
+  <rect x="436" y="206" width="144" height="84" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.5"/>
+  <rect x="450" y="222" width="48" height="8" rx="4" fill="#D97706"/>
+  <rect x="450" y="238" width="116" height="7" rx="3.5" fill="#11181C"/>
+  <rect x="450" y="253" width="88" height="6" rx="3" fill="#9AA2A7"/>
+  <circle cx="458" cy="273" r="8" fill="#11181C"/>
+  <circle cx="472" cy="273" r="8" fill="#15803D" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="486" cy="273" r="8" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+
+  <!-- Kanban Deal Card 3 -->
+  <rect x="436" y="304" width="144" height="88" rx="10" fill="#14532D"/>
+  <rect x="450" y="322" width="72" height="8" rx="4" fill="#86EFAC"/>
+  <rect x="450" y="340" width="108" height="7" rx="3.5" fill="#FFFFFF"/>
+  <rect x="450" y="356" width="68" height="6" rx="3" fill="#BBF7D0" opacity="0.7"/>
+
+  <!-- Bottom M:N Relationship Graph Card -->
+  <rect x="44" y="292" width="356" height="120" rx="14" fill="#1A242A" stroke="#2D3A42" stroke-width="1.5"/>
+  <path d="M108 352L218 328M108 352L218 376M218 328L332 352M218 376L332 352" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="108" cy="352" r="20" fill="#15803D" stroke="#86EFAC" stroke-width="2"/>
+  <circle cx="218" cy="328" r="16" fill="#F3F4F0"/>
+  <circle cx="218" cy="376" r="16" fill="#D97706"/>
+  <circle cx="332" cy="352" r="20" fill="#11181C" stroke="#F59E0B" stroke-width="2.5"/>
+</svg>

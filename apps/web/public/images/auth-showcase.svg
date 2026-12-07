@@ -1,0 +1,22 @@
+<svg viewBox="0 0 520 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="520" height="640" fill="#11181C"/>
+  <g opacity="0.14" stroke="#9CA3AF" stroke-width="1">
+    <circle cx="260" cy="280" r="190"/>
+    <circle cx="260" cy="280" r="140"/>
+    <circle cx="260" cy="280" r="90"/>
+    <path d="M260 40V520M40 280H480"/>
+  </g>
+  <!-- Layered architectural monoliths -->
+  <rect x="120" y="130" width="130" height="280" rx="16" fill="#1B262C" stroke="#2E3D45" stroke-width="1.5"/>
+  <rect x="195" y="95" width="145" height="315" rx="16" fill="#14532D" opacity="0.92" stroke="#22C55E" stroke-width="1.5"/>
+  <rect x="275" y="165" width="125" height="245" rx="16" fill="#F3F4F0"/>
+  <!-- Geometric security lock emblem -->
+  <circle cx="268" cy="260" r="42" fill="#11181C" stroke="#F59E0B" stroke-width="2.5"/>
+  <rect x="252" y="255" width="32" height="24" rx="5" fill="#F59E0B"/>
+  <path d="M259 255V247C259 242.029 263.029 238 268 238C272.971 238 277 242.029 277 247V255" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <!-- Bottom structural bars -->
+  <rect x="120" y="445" width="280" height="12" rx="6" fill="#1F2B32"/>
+  <rect x="120" y="445" width="196" height="12" rx="6" fill="#22C55E"/>
+  <rect x="120" y="472" width="210" height="10" rx="5" fill="#1F2B32"/>
+  <rect x="120" y="472" width="112" height="10" rx="5" fill="#D97706"/>
+</svg>

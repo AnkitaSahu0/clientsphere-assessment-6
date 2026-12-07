@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft, History, Plus, Trash2, Users } from 'lucide-react';
 import { apiFetch, ApiError } from '@/lib/api';
+import { StatusPill } from '@/components/UiPrimitives';
 
 interface OpportunityDetail {
   id: string;
@@ -133,31 +134,29 @@ export default function OpportunityDetailPage() {
     <div className="space-y-6">
       <Link
         href="/pipelines"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a575c] hover:text-[#0f4c5c]"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#434e54] hover:text-[#11181c]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Pipeline Kanban
       </Link>
 
-      <div className="rounded-xl border border-[#e2dfd7] bg-white p-6">
+      <div className="rounded-xl border border-[#e1e3dc] bg-white p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <span className="rounded bg-[#eef4f5] px-2.5 py-0.5 text-xs font-semibold text-[#0f4c5c]">
-              {opp.stage_name} ({opp.probability}%)
-            </span>
-            <h1 className="mt-2 text-2xl font-bold text-[#0c2d36]">{opp.title}</h1>
-            <p className="mt-1 text-sm text-[#4a575c]">
-              {opp.company_name} • Primary Contact: {opp.primary_contact_name ?? '—'} • Lead Owner:{' '}
+            <StatusPill label={`${opp.stage_name} (${opp.probability}%)`} tone="emerald" />
+            <h1 className="mt-2 text-2xl font-bold text-[#11181c]">{opp.title}</h1>
+            <p className="mt-1 text-sm text-[#434e54]">
+              {opp.company_name} · Primary Contact: {opp.primary_contact_name ?? '—'} · Lead Owner:{' '}
               {opp.owner_name}
             </p>
           </div>
           <div className="text-left sm:text-right">
-            <div className="text-xs text-[#707d82]">Deal Amount</div>
-            <div className="font-mono-tabular text-2xl font-bold text-[#0f4c5c]">
+            <div className="text-xs text-[#687379]">Deal Amount</div>
+            <div className="font-mono-tabular text-2xl font-extrabold text-[#15803d]">
               ${Number(opp.amount).toLocaleString()}
             </div>
             {opp.internal_margin_pct !== undefined && (
-              <div className="text-xs text-[#c2610c]">
+              <div className="text-xs font-semibold text-[#b45309]">
                 Internal Margin: {opp.internal_margin_pct}%
               </div>
             )}
@@ -166,14 +165,11 @@ export default function OpportunityDetailPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Opportunity Team Collaborators */}
-        <section className="rounded-xl border border-[#e2dfd7] bg-white p-5 lg:col-span-5">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#0c2d36]">
-              <Users className="h-4 w-4 text-[#0f4c5c]" />
-              Opportunity Team ({totalSplit}% allocated)
-            </h2>
-          </div>
+        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5 lg:col-span-5">
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
+            <Users className="h-4 w-4 text-[#15803d]" />
+            Opportunity Team ({totalSplit}% allocated)
+          </h2>
           {teamError && (
             <p className="mt-2 rounded bg-red-50 px-3 py-2 text-xs text-red-700">{teamError}</p>
           )}
@@ -181,20 +177,20 @@ export default function OpportunityDetailPage() {
             {opp.team_members.map((m) => (
               <div
                 key={m.user_id}
-                className="flex items-center justify-between rounded-lg border border-[#e8e5dd] bg-[#fbfaf7] px-3 py-2 text-xs"
+                className="flex items-center justify-between rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] px-3 py-2 text-xs"
               >
                 <div>
-                  <div className="font-semibold text-[#141c1f]">{m.full_name}</div>
-                  <div className="text-[11px] text-[#707d82]">{m.role}</div>
+                  <div className="font-bold text-[#11181c]">{m.full_name}</div>
+                  <div className="text-[11px] text-[#687379]">{m.role}</div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono-tabular font-bold text-[#0f4c5c]">
+                  <span className="font-mono-tabular font-bold text-[#15803d]">
                     {m.split_pct}%
                   </span>
                   <button
                     type="button"
                     onClick={() => removeTeamMutation.mutate(m.user_id)}
-                    className="text-[#707d82] hover:text-red-600"
+                    className="text-[#687379] hover:text-red-600"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -208,14 +204,14 @@ export default function OpportunityDetailPage() {
               e.preventDefault();
               addTeamMutation.mutate();
             }}
-            className="mt-4 space-y-2 border-t border-[#efede7] pt-4"
+            className="mt-4 space-y-2 border-t border-[#eaece6] pt-4"
           >
-            <div className="text-xs font-semibold text-[#141c1f]">Add / Update Collaborator</div>
+            <div className="text-xs font-bold text-[#11181c]">Add / Update Collaborator</div>
             <select
               required
               value={memberForm.userId}
               onChange={(e) => setMemberForm({ ...memberForm, userId: e.target.value })}
-              className="w-full rounded-lg border border-[#d6d1c6] px-3 py-2 text-xs"
+              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-xs"
             >
               <option value="">Select team member...</option>
               {users.map((u) => (
@@ -228,7 +224,7 @@ export default function OpportunityDetailPage() {
               <select
                 value={memberForm.role}
                 onChange={(e) => setMemberForm({ ...memberForm, role: e.target.value })}
-                className="rounded-lg border border-[#d6d1c6] px-2.5 py-2 text-xs"
+                className="rounded-lg border border-[#cfd3c8] px-2.5 py-2 text-xs"
               >
                 <option value="co_seller">Co-Seller</option>
                 <option value="solutions_engineer">Solutions Engineer</option>
@@ -242,13 +238,13 @@ export default function OpportunityDetailPage() {
                 value={memberForm.splitPct}
                 onChange={(e) => setMemberForm({ ...memberForm, splitPct: e.target.value })}
                 placeholder="Split %"
-                className="rounded-lg border border-[#d6d1c6] px-2.5 py-2 text-xs"
+                className="rounded-lg border border-[#cfd3c8] px-2.5 py-2 text-xs"
               />
             </div>
             <button
               type="submit"
               disabled={addTeamMutation.isPending}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0f4c5c] px-3 py-2 text-xs font-semibold text-white"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#11181c] px-3 py-2 text-xs font-semibold text-white hover:bg-[#15803d]"
             >
               <Plus className="h-3.5 w-3.5" />
               Save Collaborator
@@ -256,10 +252,9 @@ export default function OpportunityDetailPage() {
           </form>
         </section>
 
-        {/* Activity Timeline & Audit History */}
         <section className="space-y-6 lg:col-span-7">
-          <div className="rounded-xl border border-[#e2dfd7] bg-white p-5">
-            <h2 className="text-base font-bold text-[#0c2d36]">Activity Timeline</h2>
+          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
+            <h2 className="text-base font-bold text-[#11181c]">Activity Timeline</h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -272,7 +267,7 @@ export default function OpportunityDetailPage() {
                 onChange={(e) =>
                   setActivityForm({ ...activityForm, activityType: e.target.value })
                 }
-                className="rounded-lg border border-[#d6d1c6] px-2.5 py-2 text-xs"
+                className="rounded-lg border border-[#cfd3c8] px-2.5 py-2 text-xs"
               >
                 <option value="call">Call</option>
                 <option value="email">Email</option>
@@ -285,11 +280,11 @@ export default function OpportunityDetailPage() {
                 placeholder="Subject..."
                 value={activityForm.subject}
                 onChange={(e) => setActivityForm({ ...activityForm, subject: e.target.value })}
-                className="rounded-lg border border-[#d6d1c6] px-3 py-2 text-xs sm:col-span-2"
+                className="rounded-lg border border-[#cfd3c8] px-3 py-2 text-xs sm:col-span-2"
               />
               <button
                 type="submit"
-                className="rounded-lg bg-[#0f4c5c] px-3 py-2 text-xs font-semibold text-white"
+                className="rounded-lg bg-[#15803d] px-3 py-2 text-xs font-semibold text-white"
               >
                 Log Activity
               </button>
@@ -299,40 +294,40 @@ export default function OpportunityDetailPage() {
               {opp.activities.map((a) => (
                 <div
                   key={a.id}
-                  className="rounded-lg border border-[#e8e5dd] bg-[#fbfaf7] p-3 text-xs"
+                  className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#141c1f]">
+                    <span className="font-bold text-[#11181c]">
                       [{a.activity_type.toUpperCase()}] {a.subject}
                     </span>
-                    <span className="text-[11px] text-[#707d82]">
+                    <span className="text-[11px] text-[#687379]">
                       {new Date(a.occurred_at).toLocaleString()}
                     </span>
                   </div>
-                  {a.body && <p className="mt-1 text-[#4a575c]">{a.body}</p>}
+                  {a.body && <p className="mt-1 text-[#434e54]">{a.body}</p>}
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e2dfd7] bg-white p-5">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#0c2d36]">
-              <History className="h-4 w-4 text-[#c2610c]" />
+          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
+              <History className="h-4 w-4 text-[#b45309]" />
               Audit History
             </h2>
             <div className="mt-3 space-y-2">
               {opp.audit_history.map((h) => (
                 <div
                   key={h.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#efede7] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#eaece6] px-3 py-2 text-xs"
                 >
                   <div>
-                    <span className="font-mono-tabular font-semibold text-[#0f4c5c]">
+                    <span className="font-mono-tabular font-semibold text-[#15803d]">
                       {h.action}
                     </span>{' '}
-                    <span className="text-[#4a575c]">by {h.actor_name ?? 'System'}</span>
+                    <span className="text-[#434e54]">by {h.actor_name ?? 'System'}</span>
                   </div>
-                  <span className="text-[11px] text-[#707d82]">
+                  <span className="text-[11px] text-[#687379]">
                     {new Date(h.created_at).toLocaleString()}
                   </span>
                 </div>

@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f7f6f2;
+  --bg-canvas: #f3f4f0;
   --bg-surface: #ffffff;
-  --bg-subtle: #efede7;
-  --ink-primary: #141c1f;
-  --ink-secondary: #4a575c;
-  --ink-muted: #707d82;
-  --brand-petrol: #0f4c5c;
-  --brand-petrol-dark: #0a3540;
-  --brand-copper: #c2610c;
-  --border-hairline: #e2dfd7;
+  --bg-muted: #eaece6;
+  --ink-primary: #11181c;
+  --ink-secondary: #434e54;
+  --ink-muted: #687379;
+  --brand-carbon: #11181c;
+  --brand-emerald: #15803d;
+  --brand-emerald-dark: #14532d;
+  --brand-emerald-soft: #ecfdf3;
+  --brand-amber: #b45309;
+  --brand-amber-soft: #fef3c7;
+  --border-hairline: #e1e3dc;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -35,7 +42,12 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbars for Kanban & data tables */
+/* Tactile focus ring for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--brand-emerald);
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -46,10 +58,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cfc9be;
+  background: #c7cac0;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a9a295;
+  background: #9fa498;
 }

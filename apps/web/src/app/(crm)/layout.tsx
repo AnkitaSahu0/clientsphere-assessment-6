@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import {
   Activity,
   Building2,
+  ExternalLink,
   FileSpreadsheet,
   GitMerge,
   Kanban,
@@ -18,7 +19,6 @@ import {
   Users,
   Workflow,
   X,
-  ExternalLink,
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/components/Providers';
@@ -37,11 +37,11 @@ const NAV_ITEMS = [
 ];
 
 const ROLE_LABELS: Record<string, string> = {
-  crm_admin: 'CRM Admin',
+  crm_admin: 'CRM Administrator',
   sales_manager: 'Sales Manager',
-  sales_rep: 'Sales Rep',
-  marketing_user: 'Marketing',
-  support_user: 'Support',
+  sales_rep: 'Sales Representative',
+  marketing_user: 'Marketing User',
+  support_user: 'Support User',
 };
 
 export default function CrmLayout({ children }: { children: React.ReactNode }) {
@@ -58,8 +58,8 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
 
   if (!ready || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#f7f6f2] text-sm text-[#4a575c]">
-        Loading workspace...
+      <div className="flex min-h-screen items-center justify-center bg-[#f3f4f0] text-sm font-medium text-[#434e54]">
+        Loading ClientSphere workspace...
       </div>
     );
   }
@@ -67,15 +67,15 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
   const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0c2d36] text-white">
+    <div className="flex h-full flex-col justify-between bg-[#11181c] text-white">
       <div>
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <Link href="/" className="flex items-center gap-2.5">
-            <BrandMark className="h-7 w-7" />
+            <BrandMark className="h-8 w-8" />
             <div>
-              <div className="text-sm font-bold tracking-tight text-white">ClientSphere</div>
-              <div className="text-[10px] font-medium uppercase tracking-wider text-[#9db6bd]">
-                Enterprise CRM
+              <div className="text-sm font-extrabold tracking-tight text-white">ClientSphere</div>
+              <div className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#4ade80]">
+                Revenue OS
               </div>
             </div>
           </Link>
@@ -83,7 +83,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
             type="button"
             aria-label="Close sidebar"
             onClick={() => setDrawerOpen(false)}
-            className="rounded p-1 text-[#9db6bd] hover:text-white lg:hidden"
+            className="rounded p-1 text-[#9ca3af] hover:text-white lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -98,10 +98,10 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 onClick={() => setDrawerOpen(false)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                   active
-                    ? 'bg-[#0f4c5c] text-white shadow-xs'
-                    : 'text-[#c2d4d9] hover:bg-white/10 hover:text-white'
+                    ? 'bg-[#15803d] text-white shadow-xs'
+                    : 'text-[#cbd2d6] hover:bg-white/10 hover:text-white'
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -114,7 +114,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
             href={`${apiBase}/docs`}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-[#c2d4d9] transition hover:bg-white/10 hover:text-white"
+            className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium text-[#cbd2d6] transition hover:bg-white/10 hover:text-white"
           >
             <span className="flex items-center gap-3">
               <GitMerge className="h-4 w-4 shrink-0" />
@@ -126,10 +126,10 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
       </div>
 
       <div className="border-t border-white/10 p-4">
-        <div className="rounded-lg bg-white/5 p-3">
-          <div className="truncate text-xs font-semibold text-white">{user.fullName}</div>
-          <div className="truncate text-[11px] text-[#9db6bd]">{user.email}</div>
-          <span className="mt-2 inline-block rounded bg-[#c2610c] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+        <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+          <div className="truncate text-xs font-bold text-white">{user.fullName}</div>
+          <div className="truncate text-[11px] text-[#9ca3af]">{user.email}</div>
+          <span className="mt-2 inline-block rounded-full bg-[#b45309] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
             {ROLE_LABELS[user.role] ?? user.role}
           </span>
         </div>
@@ -139,7 +139,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
             await logout();
             router.push('/login');
           }}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-[#d9e5e8] transition hover:bg-white/10 hover:text-white"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-[#d4d8d2] transition hover:bg-white/10 hover:text-white"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign Out
@@ -149,49 +149,49 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#f7f6f2]">
-      {/* Desktop Sidebar */}
+    <div className="flex min-h-screen bg-[#f3f4f0]">
       <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {SidebarContent}
       </aside>
 
-      {/* Mobile Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-black/45"
-            onClick={() => setDrawerOpen(false)}
-          />
+          <div className="fixed inset-0 bg-black/50" onClick={() => setDrawerOpen(false)} />
           <aside className="relative z-10 h-full w-72 max-w-[85vw]">{SidebarContent}</aside>
         </div>
       )}
 
-      {/* Main Content Shell */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#e2dfd7] bg-[#f7f6f2]/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#e1e3dc] bg-[#f3f4f0]/95 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="Open navigation menu"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center justify-center rounded-lg border border-[#d6d1c6] bg-white p-2 text-[#141c1f] lg:hidden"
+              className="inline-flex items-center justify-center rounded-lg border border-[#cfd3c8] bg-white p-2 text-[#11181c] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#707d82]">
-              Meridian Enterprise Workspace
-            </div>
+            <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#687379]">
+              Meridian Enterprise CRM
+            </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="hidden rounded-md border border-[#e2dfd7] bg-white px-2.5 py-1 text-xs font-medium text-[#4a575c] sm:inline-block">
+          <div className="flex items-center gap-2.5">
+            <span className="hidden rounded-full border border-[#d6d9d0] bg-white px-3 py-1 text-xs font-semibold text-[#434e54] sm:inline-block">
               {ROLE_LABELS[user.role] ?? user.role}
             </span>
             <Link
-              href="/pipelines"
-              className="rounded-lg bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0a3540]"
+              href="/imports"
+              className="hidden rounded-lg border border-[#cfd3c8] bg-white px-3 py-1.5 text-xs font-semibold text-[#11181c] hover:border-[#15803d] sm:inline-block"
             >
-              View Pipeline
+              Import CSV
+            </Link>
+            <Link
+              href="/pipelines"
+              className="rounded-lg bg-[#11181c] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1f2930]"
+            >
+              Pipeline Kanban
             </Link>
           </div>
         </header>
