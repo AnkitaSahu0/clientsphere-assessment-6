@@ -1,0 +1,7 @@
+first_name,last_name,email,phone,company_name,company_domain,job_title,industry,source,estimated_budget
+elena , rostova , Elena.Rostova@ApexFreight.com , (415) 555-0193 , Apex Freight Global , https://www.apexfreight.com , VP of Supply Chain , Logistics , inbound_demo , $145000
+Marcus , Vance , mvance@quantumgrid.io , +44 20 7946 0912 , QuantumGrid Energy , quantumgrid.io , Director of Engineering , Energy , webinar , 85000
+Sora , Takahashi , sora@zenithcloud.jp , +81-3-5555-0184 , Zenith Cloud , zenithcloud.jp , Chief Technology Officer , Cloud SaaS , partner_referral , 220000
+invalid , lead , not-an-email , 123 , Test Co , , Intern , Retail , cold_list , -500
+Elena , Rostova , elena.rostova@apexfreight.com , 4155550193 , Apex Freight Global , apexfreight.com , VP of Supply Chain , Logistics , inbound_demo , 145000
+Liam , O'Connor , liam.oconnor@gmail.com , +1-212-555-0144 , Freelance Consulting , , Marketing Coordinator , Consulting , ebook_download , 12000
