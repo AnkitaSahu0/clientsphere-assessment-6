@@ -6,23 +6,24 @@ import HomePage from '@/app/page';
 import LoginPage from '@/app/login/page';
 
 describe('ClientSphere Frontend UI', () => {
-  it('renders the redesigned ClientSphere homepage with custom visuals, interactive pipeline & roles, and no demo buttons', () => {
+  it('renders the bold ClientSphere homepage with real photography, interactive pipeline & roles, and enterprise footer', () => {
     render(
       <Providers>
         <HomePage />
       </Providers>
     );
 
-    expect(screen.getByText(/Pipeline precision,/i)).toBeInTheDocument();
-    expect(screen.getByText(/Interactive Pipeline Snapshot/i)).toBeInTheDocument();
+    expect(screen.getByText(/Close enterprise deals with/i)).toBeInTheDocument();
+    expect(screen.getByText(/Live Pipeline Snapshot/i)).toBeInTheDocument();
+    expect(screen.getByText(/All Systems Operational/i)).toBeInTheDocument();
 
     // Clicking another pipeline stage updates the preview panel
     fireEvent.click(screen.getByRole('button', { name: /Discovery/i }));
     expect(screen.getByText(/Vanguard GxP Partner Portal/i)).toBeInTheDocument();
 
     // Clicking another business role tab updates the RBAC detail panel
-    fireEvent.click(screen.getByRole('button', { name: /Marketing User/i }));
-    expect(screen.getByText(/Run idempotent CSV import batches/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Marketing Operations/i }));
+    expect(screen.getByText(/High-speed CSV ingestion/i)).toBeInTheDocument();
 
     // Ensure no demo quick-login shortcuts exist
     expect(screen.queryByText(/Demo Account/i)).not.toBeInTheDocument();

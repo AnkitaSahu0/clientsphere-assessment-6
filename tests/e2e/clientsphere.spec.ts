@@ -7,13 +7,13 @@ test.describe('ClientSphere End-to-End Critical User Journeys', () => {
   test('homepage renders responsively across mobile and desktop viewports', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(BASE_URL);
-    await expect(page.getByText(/Pipeline precision,/i)).toBeVisible();
+    await expect(page.getByText(/Close enterprise deals with/i)).toBeVisible();
     // Ensure no horizontal overflow on 375px mobile
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(overflow).toBe(false);
 
     await page.setViewportSize({ width: 1280, height: 800 });
-    await expect(page.getByText(/Interactive Pipeline Snapshot/i)).toBeVisible();
+    await expect(page.getByText(/Live Pipeline Snapshot/i)).toBeVisible();
   });
 
   test('sign in, inspect dashboard intelligence, and navigate pipeline Kanban', async ({ page }) => {

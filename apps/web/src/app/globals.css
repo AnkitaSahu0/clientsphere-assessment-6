@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f3f4f0;
+  --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
-  --bg-muted: #eaece6;
-  --ink-primary: #11181c;
-  --ink-secondary: #434e54;
-  --ink-muted: #687379;
-  --brand-carbon: #11181c;
-  --brand-emerald: #15803d;
-  --brand-emerald-dark: #14532d;
-  --brand-emerald-soft: #ecfdf3;
-  --brand-amber: #b45309;
-  --brand-amber-soft: #fef3c7;
-  --border-hairline: #e1e3dc;
+  --bg-obsidian: #070b14;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --brand-cobalt: #2563eb;
+  --brand-cobalt-dark: #1d4ed8;
+  --brand-emerald: #10b981;
+  --brand-amber: #f59e0b;
+  --border-hairline: #e2e8f0;
 }
 
 * {
@@ -33,8 +31,8 @@ body {
   overflow-x: hidden;
 }
 
-.font-serif-display {
-  font-family: var(--font-serif), Georgia, serif;
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
 }
 
 .font-mono-tabular {
@@ -42,9 +40,8 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile focus ring for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid var(--brand-emerald);
+  outline: 2px solid var(--brand-cobalt);
   outline-offset: 2px;
 }
 
@@ -58,10 +55,10 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7cac0;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9fa498;
+  background: #94a3b8;
 }

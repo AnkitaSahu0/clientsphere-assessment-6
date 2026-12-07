@@ -60,25 +60,27 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="grid min-h-screen bg-[#f3f4f0] lg:grid-cols-12">
+    <div className="grid min-h-screen bg-[#f8fafc] lg:grid-cols-12">
       <div className="flex flex-col justify-between px-4 py-8 sm:px-10 lg:col-span-6 lg:px-16">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#434e54] transition hover:text-[#11181c]"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#475569] transition hover:text-[#0f172a]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to ClientSphere
           </Link>
         </div>
 
-        <main className="mx-auto my-8 w-full max-w-md rounded-2xl border border-[#d6d9d0] bg-white p-6 shadow-sm sm:p-8">
+        <main className="mx-auto my-8 w-full max-w-md rounded-2xl border border-[#e2e8f0] bg-white p-6 shadow-sm sm:p-8">
           <div className="flex items-center gap-3">
             <BrandMark className="h-9 w-9" />
             <div>
-              <h1 className="text-xl font-extrabold text-[#11181c]">Create ClientSphere Account</h1>
-              <p className="text-xs text-[#687379]">
-                Join the Meridian workspace or provision an isolated organization tenant.
+              <h1 className="font-display text-xl font-bold text-[#0f172a]">
+                Create ClientSphere Account
+              </h1>
+              <p className="text-xs text-[#64748b]">
+                Join Meridian Enterprise or provision an isolated organization workspace.
               </p>
             </div>
           </div>
@@ -95,7 +97,7 @@ export default function RegisterPage() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <div>
-              <label htmlFor="fullName" className="block text-xs font-bold text-[#11181c]">
+              <label htmlFor="fullName" className="block text-xs font-bold text-[#0f172a]">
                 Full Name
               </label>
               <input
@@ -105,12 +107,12 @@ export default function RegisterPage() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Alex Mercer"
-                className="mt-1.5 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3.5 py-2.5 text-sm outline-none focus:border-[#15803d] focus:bg-white"
+                className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-xs font-bold text-[#11181c]">
+              <label htmlFor="email" className="block text-xs font-bold text-[#0f172a]">
                 Work Email
               </label>
               <input
@@ -120,12 +122,12 @@ export default function RegisterPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex.mercer@company.com"
-                className="mt-1.5 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3.5 py-2.5 text-sm outline-none focus:border-[#15803d] focus:bg-white"
+                className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-bold text-[#11181c]">
+              <label htmlFor="password" className="block text-xs font-bold text-[#0f172a]">
                 Password (min. 8 characters)
               </label>
               <input
@@ -135,19 +137,19 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a strong password"
-                className="mt-1.5 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3.5 py-2.5 text-sm outline-none focus:border-[#15803d] focus:bg-white"
+                className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="role" className="block text-xs font-bold text-[#11181c]">
+              <label htmlFor="role" className="block text-xs font-bold text-[#0f172a]">
                 Workspace Role
               </label>
               <select
                 id="role"
                 value={role}
                 onChange={(e) => setRole(e.target.value as typeof role)}
-                className="mt-1.5 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3.5 py-2.5 text-sm outline-none focus:border-[#15803d] focus:bg-white"
+                className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:bg-white"
               >
                 <option value="sales_rep">Sales Representative</option>
                 <option value="sales_manager">Sales Manager</option>
@@ -157,8 +159,8 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label htmlFor="orgName" className="block text-xs font-bold text-[#11181c]">
-                New Organization Name <span className="font-normal text-[#687379]">(optional)</span>
+              <label htmlFor="orgName" className="block text-xs font-bold text-[#0f172a]">
+                New Organization Name <span className="font-normal text-[#64748b]">(optional)</span>
               </label>
               <input
                 id="orgName"
@@ -166,23 +168,23 @@ export default function RegisterPage() {
                 value={organizationName}
                 onChange={(e) => setOrganizationName(e.target.value)}
                 placeholder="Leave blank to join Meridian Enterprise"
-                className="mt-1.5 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3.5 py-2.5 text-sm outline-none focus:border-[#15803d] focus:bg-white"
+                className="mt-1.5 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3.5 py-2.5 text-sm outline-none focus:border-[#2563eb] focus:bg-white"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#14532d] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563eb] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1d4ed8] disabled:opacity-60"
             >
               <UserPlus className="h-4 w-4" />
               {submitting ? 'Provisioning Account...' : 'Create Account'}
             </button>
           </form>
 
-          <p className="mt-6 border-t border-[#e1e3dc] pt-4 text-center text-xs text-[#434e54]">
+          <p className="mt-6 border-t border-[#e2e8f0] pt-4 text-center text-xs text-[#475569]">
             Already have credentials?{' '}
-            <Link href="/login" className="font-bold text-[#15803d] hover:underline">
+            <Link href="/login" className="font-bold text-[#2563eb] hover:underline">
               Sign in
             </Link>
           </p>
@@ -191,31 +193,30 @@ export default function RegisterPage() {
         <div />
       </div>
 
-      <aside className="hidden flex-col justify-between bg-[#11181c] p-12 text-white lg:col-span-6 lg:flex">
-        <div className="max-w-md">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold text-[#fbbf24]">
-            Multi-Tenant Architecture
+      <aside className="relative hidden overflow-hidden bg-[#070b14] lg:col-span-6 lg:block">
+        <img
+          src="/images/auth-hq.jpg"
+          alt="Modern enterprise office tower"
+          className="h-full w-full object-cover opacity-55"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/65 to-[#070b14]/45" />
+        <div className="absolute inset-x-0 bottom-0 p-12 text-white">
+          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">
+            Multi-Tenant Ready
           </span>
-          <h2 className="mt-5 text-3xl font-bold leading-tight">
-            Provision an isolated tenant or join your revenue team in seconds.
+          <h2 className="font-display mt-4 max-w-md text-3xl font-bold leading-tight">
+            Launch an isolated organization pipeline in seconds.
           </h2>
-          <ul className="mt-6 space-y-3 text-sm text-[#d4d8d2]">
+          <ul className="mt-5 space-y-2.5 text-sm text-slate-200">
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#22c55e]" />
-              Automatic default sales pipeline &amp; stage probability setup
+              <CheckCircle2 className="h-4 w-4 text-[#10b981]" />
+              Automatic default sales pipeline &amp; stage win probabilities
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#22c55e]" />
-              Instant access to FastAPI lead scoring and CSV import wizard
+              <CheckCircle2 className="h-4 w-4 text-[#10b981]" />
+              Immediate CSV import scoring and sales intelligence dashboards
             </li>
           </ul>
-        </div>
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10">
-          <img
-            src="/images/auth-showcase.svg"
-            alt="ClientSphere multi-tenant workspace showcase"
-            className="max-h-[340px] w-full object-cover"
-          />
         </div>
       </aside>
     </div>

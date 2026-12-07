@@ -12,18 +12,18 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col justify-between gap-4 border-b border-[#e1e3dc] pb-5 sm:flex-row sm:items-end">
+    <div className="flex flex-col justify-between gap-4 border-b border-[#e2e8f0] pb-5 sm:flex-row sm:items-end">
       <div>
         {eyebrow && (
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#15803d]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#2563eb]">
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#11181c] sm:text-[1.75rem]">
+        <h1 className="font-display mt-1 text-2xl font-bold tracking-tight text-[#0f172a] sm:text-3xl">
           {title}
         </h1>
         {description && (
-          <p className="mt-1 max-w-2xl text-sm text-[#434e54]">{description}</p>
+          <p className="mt-1 max-w-2xl text-sm text-[#475569]">{description}</p>
         )}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
@@ -36,18 +36,19 @@ export function StatusPill({
   tone = 'neutral',
 }: {
   label: string;
-  tone?: 'neutral' | 'emerald' | 'amber' | 'red' | 'carbon';
+  tone?: 'neutral' | 'cobalt' | 'emerald' | 'amber' | 'red' | 'obsidian';
 }) {
   const styles: Record<string, string> = {
-    neutral: 'bg-[#eaece6] text-[#434e54] border-[#d6d9d0]',
-    emerald: 'bg-[#ecfdf3] text-[#15803d] border-[#bbf7d0]',
-    amber: 'bg-[#fef3c7] text-[#b45309] border-[#fde68a]',
+    neutral: 'bg-slate-100 text-slate-700 border-slate-200',
+    cobalt: 'bg-blue-50 text-blue-700 border-blue-200',
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    amber: 'bg-amber-50 text-amber-800 border-amber-200',
     red: 'bg-red-50 text-red-700 border-red-200',
-    carbon: 'bg-[#11181c] text-white border-[#11181c]',
+    obsidian: 'bg-[#0f172a] text-white border-[#0f172a]',
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize ${styles[tone]}`}
+      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold capitalize ${styles[tone]}`}
     >
       {label}
     </span>

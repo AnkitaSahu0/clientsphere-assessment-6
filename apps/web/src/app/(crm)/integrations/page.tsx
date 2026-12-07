@@ -47,7 +47,7 @@ export default function IntegrationsPage() {
         body: JSON.stringify({ to: emailTo, subject: emailSubject, body: emailBody }),
       }),
     onSuccess: () => {
-      setFeedback('Email dispatched through Email Sandbox.');
+      setFeedback('Email dispatched through Email Delivery Gateway.');
       qc.invalidateQueries({ queryKey: ['integration-logs'] });
     },
     onError: (err) => setFeedback(err instanceof ApiError ? err.message : 'Email failed'),
@@ -65,7 +65,7 @@ export default function IntegrationsPage() {
         }),
       }),
     onSuccess: () => {
-      setFeedback('Calendar invitation generated in Calendar Sandbox.');
+      setFeedback('Calendar invitation generated in Calendar Sync Gateway.');
       qc.invalidateQueries({ queryKey: ['integration-logs'] });
     },
   });
@@ -79,16 +79,16 @@ export default function IntegrationsPage() {
       />
 
       {feedback && (
-        <div className="rounded-lg border border-[#bbf7d0] bg-[#ecfdf3] px-4 py-2.5 text-xs font-semibold text-[#15803d]">
+        <div className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] px-4 py-2.5 text-xs font-semibold text-[#2563eb]">
           {feedback}
         </div>
       )}
 
       <div className="grid gap-6 md:grid-cols-2">
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-            <Mail className="h-4 w-4 text-[#15803d]" />
-            Email Sandbox
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+            <Mail className="h-4 w-4 text-[#2563eb]" />
+            Email Delivery Gateway
           </h2>
           <form
             onSubmit={(e) => {
@@ -102,33 +102,33 @@ export default function IntegrationsPage() {
               type="email"
               value={emailTo}
               onChange={(e) => setEmailTo(e.target.value)}
-              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2"
+              className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
             />
             <input
               required
               value={emailSubject}
               onChange={(e) => setEmailSubject(e.target.value)}
-              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2"
+              className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
             />
             <textarea
               rows={3}
               value={emailBody}
               onChange={(e) => setEmailBody(e.target.value)}
-              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2"
+              className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
             />
             <button
               type="submit"
-              className="rounded-lg bg-[#15803d] px-4 py-2 font-semibold text-white hover:bg-[#14532d]"
+              className="rounded-lg bg-[#2563eb] px-4 py-2 font-semibold text-white hover:bg-[#1d4ed8]"
             >
-              Send Sandbox Email
+              Send Email
             </button>
           </form>
         </section>
 
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-            <Calendar className="h-4 w-4 text-[#b45309]" />
-            Calendar Sandbox
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+            <Calendar className="h-4 w-4 text-[#d97706]" />
+            Calendar Sync Gateway
           </h2>
           <form
             onSubmit={(e) => {
@@ -141,33 +141,33 @@ export default function IntegrationsPage() {
               required
               value={calTitle}
               onChange={(e) => setCalTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2"
+              className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
             />
             <input
               required
               type="email"
               value={calEmail}
               onChange={(e) => setCalEmail(e.target.value)}
-              className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2"
+              className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2"
             />
             <button
               type="submit"
-              className="rounded-lg bg-[#11181c] px-4 py-2 font-semibold text-white hover:bg-[#15803d]"
+              className="rounded-lg bg-[#0f172a] px-4 py-2 font-semibold text-white hover:bg-[#2563eb]"
             >
-              Schedule Sandbox Meeting
+              Schedule Meeting
             </button>
           </form>
 
-          <div className="mt-5 border-t border-[#eaece6] pt-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#687379]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#15803d]" />
+          <div className="mt-5 border-t border-[#f1f5f9] pt-4">
+            <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#64748b]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#2563eb]" />
               Consent Registry
             </h3>
             <div className="mt-2 space-y-1.5 text-xs">
               {(logsQuery.data?.data?.consents ?? []).map((c) => (
                 <div
                   key={c.id}
-                  className="flex items-center justify-between rounded bg-[#f8f9f6] px-2.5 py-1.5"
+                  className="flex items-center justify-between rounded bg-[#f8fafc] px-2.5 py-1.5"
                 >
                   <span>
                     {c.contact_email ?? c.lead_email} ({c.channel})
@@ -183,12 +183,12 @@ export default function IntegrationsPage() {
         </section>
       </div>
 
-      <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-        <h2 className="text-base font-bold text-[#11181c]">Integration Event Log</h2>
+      <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+        <h2 className="text-base font-bold text-[#0f172a]">Integration Event Log</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[540px] text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e1e3dc] text-[#687379]">
+              <tr className="border-b border-[#e2e8f0] text-[#64748b]">
                 <th className="py-2">Provider</th>
                 <th className="py-2">Direction</th>
                 <th className="py-2">Status</th>
@@ -196,7 +196,7 @@ export default function IntegrationsPage() {
                 <th className="py-2">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eaece6]">
+            <tbody className="divide-y divide-[#f1f5f9]">
               {(logsQuery.data?.data?.events ?? []).map((ev) => (
                 <tr key={ev.id}>
                   <td className="py-2 font-mono-tabular font-semibold">{ev.provider}</td>
@@ -204,8 +204,8 @@ export default function IntegrationsPage() {
                   <td className="py-2">
                     <StatusPill label={ev.status} tone={ev.status === 'delivered' ? 'emerald' : 'red'} />
                   </td>
-                  <td className="py-2 text-[#687379]">{ev.error_message ?? 'OK'}</td>
-                  <td className="py-2 text-[#687379]">{new Date(ev.created_at).toLocaleString()}</td>
+                  <td className="py-2 text-[#64748b]">{ev.error_message ?? 'OK'}</td>
+                  <td className="py-2 text-[#64748b]">{new Date(ev.created_at).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>

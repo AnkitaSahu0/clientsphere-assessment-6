@@ -108,7 +108,7 @@ export default function PipelinesPage() {
               setNewOpp({ title: '', companyId: companies[0]?.id ?? '', amount: '65000' });
               setShowCreate(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#15803d] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14532d]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
           >
             <Plus className="h-4 w-4" />
             New Opportunity
@@ -137,18 +137,18 @@ export default function PipelinesPage() {
                 }
                 setDraggedOpp(null);
               }}
-              className="flex w-72 shrink-0 flex-col rounded-xl border border-[#d6d9d0] bg-[#eaece6]/80 p-3 sm:w-80"
+              className="flex w-72 shrink-0 flex-col rounded-xl border border-[#cbd5e1] bg-[#f1f5f9]/80 p-3 sm:w-80"
             >
-              <div className="flex items-center justify-between border-b border-[#d6d9d0] pb-2.5">
+              <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-2.5">
                 <div>
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#11181c]">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0f172a]">
                     {stage.name}
                   </h2>
-                  <p className="font-mono-tabular text-[11px] text-[#687379]">
+                  <p className="font-mono-tabular text-[11px] text-[#64748b]">
                     {stageOpps.length} deals · ${stageSum.toLocaleString()}
                   </p>
                 </div>
-                <span className="rounded-full bg-[#11181c] px-2.5 py-0.5 font-mono-tabular text-[11px] font-bold text-[#86efac]">
+                <span className="rounded-full bg-[#0f172a] px-2.5 py-0.5 font-mono-tabular text-[11px] font-bold text-[#93c5fd]">
                   {stage.probability}%
                 </span>
               </div>
@@ -159,35 +159,35 @@ export default function PipelinesPage() {
                     key={opp.id}
                     draggable
                     onDragStart={() => setDraggedOpp(opp)}
-                    className="cursor-grab rounded-xl border border-[#e1e3dc] bg-white p-3.5 shadow-xs transition hover:border-[#15803d]"
+                    className="cursor-grab rounded-xl border border-[#e2e8f0] bg-white p-3.5 shadow-xs transition hover:border-[#2563eb]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         href={`/opportunities/${opp.id}`}
-                        className="text-xs font-bold text-[#11181c] hover:text-[#15803d] hover:underline"
+                        className="text-xs font-bold text-[#0f172a] hover:text-[#2563eb] hover:underline"
                       >
                         {opp.title}
                       </Link>
                       <Link
                         href={`/opportunities/${opp.id}`}
                         aria-label={`Open ${opp.title}`}
-                        className="text-[#687379] hover:text-[#15803d]"
+                        className="text-[#64748b] hover:text-[#2563eb]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </Link>
                     </div>
-                    <div className="mt-1 text-[11px] text-[#434e54]">{opp.company_name}</div>
+                    <div className="mt-1 text-[11px] text-[#475569]">{opp.company_name}</div>
                     <div className="mt-2 flex items-center justify-between">
-                      <span className="font-mono-tabular text-sm font-extrabold text-[#15803d]">
+                      <span className="font-mono-tabular text-sm font-extrabold text-[#2563eb]">
                         ${Number(opp.amount).toLocaleString()}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[#687379]">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-[#64748b]">
                         <Users className="h-3 w-3" />
                         {opp.team_members?.length || 1}
                       </span>
                     </div>
 
-                    <div className="mt-3 border-t border-[#eaece6] pt-2">
+                    <div className="mt-3 border-t border-[#f1f5f9] pt-2">
                       <label className="sr-only" htmlFor={`stage-${opp.id}`}>
                         Move stage for {opp.title}
                       </label>
@@ -197,7 +197,7 @@ export default function PipelinesPage() {
                         onChange={(e) =>
                           moveStageMutation.mutate({ opp, targetStageId: e.target.value })
                         }
-                        className="w-full rounded border border-[#cfd3c8] bg-[#f8f9f6] px-2 py-1 text-[11px] font-medium text-[#11181c]"
+                        className="w-full rounded border border-[#cbd5e1] bg-[#f8fafc] px-2 py-1 text-[11px] font-medium text-[#0f172a]"
                       >
                         {stages.map((s) => (
                           <option key={s.id} value={s.id}>
@@ -209,7 +209,7 @@ export default function PipelinesPage() {
                   </div>
                 ))}
                 {stageOpps.length === 0 && (
-                  <div className="rounded-lg border border-dashed border-[#c7cac0] py-6 text-center text-[11px] text-[#687379]">
+                  <div className="rounded-lg border border-dashed border-[#c7cac0] py-6 text-center text-[11px] text-[#64748b]">
                     Drop opportunity here
                   </div>
                 )}
@@ -221,8 +221,8 @@ export default function PipelinesPage() {
 
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#d6d9d0] bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-[#11181c]">New Opportunity</h2>
+          <div className="w-full max-w-md rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-[#0f172a]">New Opportunity</h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -235,13 +235,13 @@ export default function PipelinesPage() {
                 placeholder="Opportunity Title"
                 value={newOpp.title}
                 onChange={(e) => setNewOpp({ ...newOpp, title: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <select
                 required
                 value={newOpp.companyId}
                 onChange={(e) => setNewOpp({ ...newOpp, companyId: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               >
                 {companies.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -255,20 +255,20 @@ export default function PipelinesPage() {
                 placeholder="Amount (USD)"
                 value={newOpp.amount}
                 onChange={(e) => setNewOpp({ ...newOpp, amount: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowCreate(false)}
-                  className="rounded-lg border border-[#cfd3c8] px-4 py-2 text-xs font-semibold"
+                  className="rounded-lg border border-[#cbd5e1] px-4 py-2 text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createMutation.isPending}
-                  className="rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Create Deal
                 </button>

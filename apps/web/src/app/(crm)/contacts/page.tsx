@@ -129,7 +129,7 @@ export default function ContactsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Many-to-Many Graph"
+        eyebrow="Stakeholder Network"
         title="Contacts &amp; Company Associations"
         description="Manage multi-company contact relationships with role-scoped sensitive field protection."
         actions={
@@ -139,7 +139,7 @@ export default function ContactsPage() {
               setFormError(null);
               setShowCreate(true);
             }}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#15803d] px-4 py-2 text-sm font-semibold text-white hover:bg-[#14532d]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1d4ed8]"
           >
             <Plus className="h-4 w-4" />
             New Contact
@@ -148,13 +148,13 @@ export default function ContactsPage() {
       />
 
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#687379]" />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748b]" />
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search contacts..."
-          className="w-full rounded-lg border border-[#cfd3c8] bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#15803d]"
+          className="w-full rounded-lg border border-[#cbd5e1] bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-[#2563eb]"
         />
       </div>
 
@@ -162,15 +162,15 @@ export default function ContactsPage() {
         {contacts.map((c) => (
           <div
             key={c.id}
-            className="flex flex-col justify-between rounded-xl border border-[#e1e3dc] bg-white p-5"
+            className="flex flex-col justify-between rounded-xl border border-[#e2e8f0] bg-white p-5"
           >
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-bold text-[#11181c]">
+                  <h2 className="text-base font-bold text-[#0f172a]">
                     {c.first_name} {c.last_name}
                   </h2>
-                  <p className="text-xs text-[#434e54]">{c.job_title ?? 'Contact'}</p>
+                  <p className="text-xs text-[#475569]">{c.job_title ?? 'Contact'}</p>
                 </div>
                 <button
                   type="button"
@@ -184,41 +184,41 @@ export default function ContactsPage() {
                       isPrimary: false,
                     });
                   }}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#cfd3c8] px-2.5 py-1 text-xs font-semibold text-[#11181c] hover:border-[#15803d] hover:text-[#15803d]"
+                  className="inline-flex items-center gap-1 rounded-md border border-[#cbd5e1] px-2.5 py-1 text-xs font-semibold text-[#0f172a] hover:border-[#2563eb] hover:text-[#2563eb]"
                 >
                   <Link2 className="h-3.5 w-3.5" />
                   Link Company
                 </button>
               </div>
 
-              <div className="mt-3 grid grid-cols-1 gap-1.5 text-xs text-[#434e54] sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-1.5 text-xs text-[#475569] sm:grid-cols-2">
                 <div>Email: {c.email}</div>
                 <div>Work: {c.phone ?? '—'}</div>
                 <div className="flex items-center gap-1">
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#b45309]" />
+                  <ShieldAlert className="h-3.5 w-3.5 text-[#d97706]" />
                   Personal: <span className="font-mono-tabular">{c.personal_phone ?? '—'}</span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#b45309]" />
+                  <ShieldAlert className="h-3.5 w-3.5 text-[#d97706]" />
                   SSN Last4: <span className="font-mono-tabular">{c.ssn_last4 ?? '—'}</span>
                 </div>
               </div>
 
-              <div className="mt-4 border-t border-[#eaece6] pt-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#687379]">
+              <div className="mt-4 border-t border-[#f1f5f9] pt-3">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748b]">
                   Associated Companies ({c.companies?.length ?? 0})
                 </div>
                 <div className="mt-2 space-y-1.5">
                   {(c.companies ?? []).map((link) => (
                     <div
                       key={link.company_id}
-                      className="flex items-center justify-between rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] px-3 py-1.5 text-xs"
+                      className="flex items-center justify-between rounded-lg border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1.5 text-xs"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <Building2 className="h-3.5 w-3.5 text-[#15803d]" />
-                        <span className="font-bold text-[#11181c]">{link.company_name}</span>
-                        <span className="text-[#687379]">· {link.role_title}</span>
-                        {link.is_primary && <StatusPill label="Primary" tone="emerald" />}
+                        <Building2 className="h-3.5 w-3.5 text-[#2563eb]" />
+                        <span className="font-bold text-[#0f172a]">{link.company_name}</span>
+                        <span className="text-[#64748b]">· {link.role_title}</span>
+                        {link.is_primary && <StatusPill label="Primary" tone="cobalt" />}
                       </div>
                       <button
                         type="button"
@@ -226,14 +226,14 @@ export default function ContactsPage() {
                         onClick={() =>
                           unlinkMutation.mutate({ contactId: c.id, companyId: link.company_id })
                         }
-                        className="text-[#687379] hover:text-red-600"
+                        className="text-[#64748b] hover:text-red-600"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   ))}
                   {(!c.companies || c.companies.length === 0) && (
-                    <p className="text-xs text-[#687379]">No companies linked yet.</p>
+                    <p className="text-xs text-[#64748b]">No companies linked yet.</p>
                   )}
                 </div>
               </div>
@@ -245,8 +245,8 @@ export default function ContactsPage() {
       {/* Create Contact Modal */}
       {showCreate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#d6d9d0] bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-[#11181c]">Create Contact</h2>
+          <div className="w-full max-w-md rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-[#0f172a]">Create Contact</h2>
             {formError && (
               <p className="mt-2 rounded bg-red-50 px-3 py-2 text-xs text-red-700">{formError}</p>
             )}
@@ -263,14 +263,14 @@ export default function ContactsPage() {
                   placeholder="First Name"
                   value={newContact.firstName}
                   onChange={(e) => setNewContact({ ...newContact, firstName: e.target.value })}
-                  className="rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                  className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
                 />
                 <input
                   required
                   placeholder="Last Name"
                   value={newContact.lastName}
                   onChange={(e) => setNewContact({ ...newContact, lastName: e.target.value })}
-                  className="rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                  className="rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
                 />
               </div>
               <input
@@ -279,18 +279,18 @@ export default function ContactsPage() {
                 placeholder="Work Email"
                 value={newContact.email}
                 onChange={(e) => setNewContact({ ...newContact, email: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <input
                 placeholder="Job Title"
                 value={newContact.jobTitle}
                 onChange={(e) => setNewContact({ ...newContact, jobTitle: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <select
                 value={newContact.companyId}
                 onChange={(e) => setNewContact({ ...newContact, companyId: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               >
                 <option value="">Optional Primary Company...</option>
                 {companies.map((co) => (
@@ -303,14 +303,14 @@ export default function ContactsPage() {
                 <button
                   type="button"
                   onClick={() => setShowCreate(false)}
-                  className="rounded-lg border border-[#cfd3c8] px-4 py-2 text-xs font-semibold"
+                  className="rounded-lg border border-[#cbd5e1] px-4 py-2 text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={createMutation.isPending}
-                  className="rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Save Contact
                 </button>
@@ -323,8 +323,8 @@ export default function ContactsPage() {
       {/* Link Additional Company Modal */}
       {linkContact && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[#d6d9d0] bg-white p-6 shadow-xl">
-            <h2 className="text-lg font-bold text-[#11181c]">
+          <div className="w-full max-w-md rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-[#0f172a]">
               Associate Company to {linkContact.first_name} {linkContact.last_name}
             </h2>
             {formError && (
@@ -341,7 +341,7 @@ export default function ContactsPage() {
                 required
                 value={linkForm.companyId}
                 onChange={(e) => setLinkForm({ ...linkForm, companyId: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               >
                 {companies.map((co) => (
                   <option key={co.id} value={co.id}>
@@ -354,13 +354,13 @@ export default function ContactsPage() {
                 placeholder="Role Title (e.g. Board Advisor)"
                 value={linkForm.roleTitle}
                 onChange={(e) => setLinkForm({ ...linkForm, roleTitle: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <input
                 placeholder="Department (optional)"
                 value={linkForm.department}
                 onChange={(e) => setLinkForm({ ...linkForm, department: e.target.value })}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <label className="flex items-center gap-2 text-xs font-medium">
                 <input
@@ -374,14 +374,14 @@ export default function ContactsPage() {
                 <button
                   type="button"
                   onClick={() => setLinkContact(null)}
-                  className="rounded-lg border border-[#cfd3c8] px-4 py-2 text-xs font-semibold"
+                  className="rounded-lg border border-[#cbd5e1] px-4 py-2 text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={addCompanyMutation.isPending}
-                  className="rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white"
+                  className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white"
                 >
                   Link Company
                 </button>

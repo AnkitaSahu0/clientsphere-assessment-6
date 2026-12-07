@@ -109,16 +109,16 @@ export default function AutomationsPage() {
       />
 
       {banner && (
-        <div className="rounded-lg border border-[#bbf7d0] bg-[#ecfdf3] px-4 py-2.5 text-xs font-semibold text-[#15803d]">
+        <div className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] px-4 py-2.5 text-xs font-semibold text-[#2563eb]">
           {banner}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
         <section className="space-y-5 lg:col-span-5">
-          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-              <Plus className="h-4 w-4 text-[#15803d]" />
+          <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+              <Plus className="h-4 w-4 text-[#2563eb]" />
               Create Automation Rule
             </h2>
             <form
@@ -133,13 +133,13 @@ export default function AutomationsPage() {
                 placeholder="Rule Name"
                 value={ruleName}
                 onChange={(e) => setRuleName(e.target.value)}
-                className="w-full rounded-lg border border-[#cfd3c8] px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#cbd5e1] px-3 py-2 text-sm"
               />
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={triggerEvent}
                   onChange={(e) => setTriggerEvent(e.target.value)}
-                  className="rounded-lg border border-[#cfd3c8] px-2.5 py-2"
+                  className="rounded-lg border border-[#cbd5e1] px-2.5 py-2"
                 >
                   <option value="lead.created">lead.created</option>
                   <option value="opportunity.stage_changed">opportunity.stage_changed</option>
@@ -149,10 +149,10 @@ export default function AutomationsPage() {
                   placeholder="Min Score (e.g. 70)"
                   value={minScore}
                   onChange={(e) => setMinScore(e.target.value)}
-                  className="rounded-lg border border-[#cfd3c8] px-2.5 py-2"
+                  className="rounded-lg border border-[#cbd5e1] px-2.5 py-2"
                 />
               </div>
-              <label className="flex items-center gap-2 text-xs text-[#434e54]">
+              <label className="flex items-center gap-2 text-xs text-[#475569]">
                 <input
                   type="checkbox"
                   checked={simulateFailure}
@@ -162,19 +162,19 @@ export default function AutomationsPage() {
               </label>
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#15803d] px-4 py-2 font-semibold text-white hover:bg-[#14532d]"
+                className="w-full rounded-lg bg-[#2563eb] px-4 py-2 font-semibold text-white hover:bg-[#1d4ed8]"
               >
                 Save Rule
               </button>
             </form>
           </div>
 
-          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-              <ShieldAlert className="h-4 w-4 text-[#b45309]" />
+          <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+              <ShieldAlert className="h-4 w-4 text-[#d97706]" />
               Dispatch Test &amp; Loop Safeguard
             </h2>
-            <p className="mt-1 text-xs text-[#687379]">
+            <p className="mt-1 text-xs text-[#64748b]">
               Set depth &ge; 3 to verify infinite loop suppression (<code>skipped_loop</code>).
             </p>
             <div className="mt-3 flex gap-2">
@@ -184,12 +184,12 @@ export default function AutomationsPage() {
                 max={6}
                 value={testDepth}
                 onChange={(e) => setTestDepth(e.target.value)}
-                className="w-24 rounded-lg border border-[#cfd3c8] px-3 py-2 text-xs"
+                className="w-24 rounded-lg border border-[#cbd5e1] px-3 py-2 text-xs"
               />
               <button
                 type="button"
                 onClick={() => testTriggerMutation.mutate()}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#11181c] px-3 py-2 text-xs font-semibold text-[#11181c] hover:bg-[#eaece6]"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[#0f172a] px-3 py-2 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
               >
                 <Play className="h-3.5 w-3.5" />
                 Dispatch {triggerEvent}
@@ -199,20 +199,20 @@ export default function AutomationsPage() {
         </section>
 
         <section className="space-y-5 lg:col-span-7">
-          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-            <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-              <Workflow className="h-4 w-4 text-[#15803d]" />
+          <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+            <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+              <Workflow className="h-4 w-4 text-[#2563eb]" />
               Configured Rules
             </h2>
             <div className="mt-3 space-y-2">
               {(rulesQuery.data?.data ?? []).map((rule) => (
                 <div
                   key={rule.id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3 text-xs"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs"
                 >
                   <div>
-                    <div className="font-bold text-[#11181c]">{rule.name}</div>
-                    <div className="font-mono-tabular text-[11px] text-[#687379]">
+                    <div className="font-bold text-[#0f172a]">{rule.name}</div>
+                    <div className="font-mono-tabular text-[11px] text-[#64748b]">
                       Trigger: {rule.trigger_event} · Retries: {rule.max_retries}
                     </div>
                   </div>
@@ -221,8 +221,8 @@ export default function AutomationsPage() {
                     onClick={() => toggleMutation.mutate(rule.id)}
                     className={`rounded-full px-3 py-1 text-[11px] font-bold ${
                       rule.is_active
-                        ? 'bg-[#ecfdf3] text-[#15803d]'
-                        : 'bg-[#eaece6] text-[#687379]'
+                        ? 'bg-[#eff6ff] text-[#2563eb]'
+                        : 'bg-[#f1f5f9] text-[#64748b]'
                     }`}
                   >
                     {rule.is_active ? 'Active' : 'Paused'}
@@ -232,17 +232,17 @@ export default function AutomationsPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-            <h2 className="text-base font-bold text-[#11181c]">Execution History &amp; Recovery</h2>
+          <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+            <h2 className="text-base font-bold text-[#0f172a]">Execution History &amp; Recovery</h2>
             <div className="mt-3 space-y-2">
               {(runsQuery.data?.data?.executions ?? []).map((ex) => (
                 <div
                   key={ex.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#eaece6] px-3 py-2 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#f1f5f9] px-3 py-2 text-xs"
                 >
                   <div>
                     <div className="font-bold">{ex.rule_name}</div>
-                    <div className="text-[11px] text-[#687379]">
+                    <div className="text-[11px] text-[#64748b]">
                       {ex.trigger_event} · Depth {ex.depth} · Attempts {ex.attempts}
                       {ex.error_message ? ` · ${ex.error_message}` : ''}
                     </div>
@@ -262,7 +262,7 @@ export default function AutomationsPage() {
                       <button
                         type="button"
                         onClick={() => retryMutation.mutate(ex.id)}
-                        className="inline-flex items-center gap-1 rounded border border-[#cfd3c8] px-2 py-0.5 text-[11px] font-semibold hover:border-[#15803d]"
+                        className="inline-flex items-center gap-1 rounded border border-[#cbd5e1] px-2 py-0.5 text-[11px] font-semibold hover:border-[#2563eb]"
                       >
                         <RefreshCw className="h-3 w-3" />
                         Retry
@@ -272,7 +272,7 @@ export default function AutomationsPage() {
                 </div>
               ))}
               {(runsQuery.data?.data?.executions ?? []).length === 0 && (
-                <p className="text-xs text-[#687379]">No automation runs recorded yet.</p>
+                <p className="text-xs text-[#64748b]">No automation runs recorded yet.</p>
               )}
             </div>
           </div>

@@ -130,9 +130,9 @@ export default function ImportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Python Lead Processing"
+        eyebrow="Lead Ingestion Engine"
         title="CSV Lead Import Wizard"
-        description="Powered by FastAPI normalization, duplicate candidate detection, validation reporting, and idempotent batch commits."
+        description="Powered by automated CSV normalization, duplicate candidate detection, validation reporting, and idempotent batch commits."
       />
 
       {errMsg && (
@@ -141,19 +141,19 @@ export default function ImportsPage() {
         </div>
       )}
       {commitMsg && (
-        <div className="flex items-center gap-2 rounded-lg border border-[#bbf7d0] bg-[#ecfdf3] px-4 py-3 text-xs font-semibold text-[#15803d]">
+        <div className="flex items-center gap-2 rounded-lg border border-[#bfdbfe] bg-[#eff6ff] px-4 py-3 text-xs font-semibold text-[#2563eb]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           {commitMsg}
         </div>
       )}
 
-      <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
+      <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-base font-bold text-[#11181c]">
-            <FileSpreadsheet className="h-4 w-4 text-[#15803d]" />
+          <h2 className="flex items-center gap-2 text-base font-bold text-[#0f172a]">
+            <FileSpreadsheet className="h-4 w-4 text-[#2563eb]" />
             Step 1: Upload or Edit CSV Data
           </h2>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] px-3 py-1.5 text-xs font-semibold text-[#11181c] hover:border-[#15803d]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#cbd5e1] bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#0f172a] hover:border-[#2563eb]">
             <Upload className="h-3.5 w-3.5" />
             Choose .csv File
             <input type="file" accept=".csv,text/csv" onChange={handleFileUpload} className="hidden" />
@@ -167,7 +167,7 @@ export default function ImportsPage() {
             setCsvContent(e.target.value);
             setIdempotencyKey(`batch-${Date.now()}`);
           }}
-          className="mt-3 w-full rounded-lg border border-[#cfd3c8] bg-[#f8f9f6] p-3 font-mono-tabular text-xs outline-none focus:border-[#15803d]"
+          className="mt-3 w-full rounded-lg border border-[#cbd5e1] bg-[#f8fafc] p-3 font-mono-tabular text-xs outline-none focus:border-[#2563eb]"
         />
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
@@ -177,13 +177,13 @@ export default function ImportsPage() {
               <select
                 value={strategy}
                 onChange={(e) => setStrategy(e.target.value as 'skip' | 'merge')}
-                className="rounded-lg border border-[#cfd3c8] bg-white px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-xs"
               >
                 <option value="skip">Skip Existing Duplicates</option>
                 <option value="merge">Merge &amp; Update Score</option>
               </select>
             </label>
-            <span className="font-mono-tabular text-[11px] text-[#687379]">
+            <span className="font-mono-tabular text-[11px] text-[#64748b]">
               Idempotency Key: {idempotencyKey}
             </span>
           </div>
@@ -193,7 +193,7 @@ export default function ImportsPage() {
               type="button"
               onClick={() => previewMutation.mutate()}
               disabled={previewMutation.isPending}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#11181c] px-4 py-2 text-xs font-semibold text-[#11181c] hover:bg-[#eaece6]"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#0f172a] px-4 py-2 text-xs font-semibold text-[#0f172a] hover:bg-[#f1f5f9]"
             >
               <Play className="h-3.5 w-3.5" />
               {previewMutation.isPending ? 'Analyzing...' : 'Validate & Score Preview'}
@@ -202,7 +202,7 @@ export default function ImportsPage() {
               type="button"
               onClick={() => commitMutation.mutate()}
               disabled={commitMutation.isPending}
-              className="rounded-lg bg-[#15803d] px-4 py-2 text-xs font-semibold text-white hover:bg-[#14532d]"
+              className="rounded-lg bg-[#2563eb] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1d4ed8]"
             >
               {commitMutation.isPending ? 'Committing...' : 'Commit Import Batch'}
             </button>
@@ -211,30 +211,30 @@ export default function ImportsPage() {
       </section>
 
       {preview && (
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-base font-bold text-[#11181c]">
+            <h2 className="text-base font-bold text-[#0f172a]">
               Step 2: Validation &amp; Scoring Report ({preview.source})
             </h2>
-            <span className="font-mono-tabular text-xs text-[#687379]">
+            <span className="font-mono-tabular text-xs text-[#64748b]">
               Processed in {preview.report.processing_ms} ms
             </span>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3">
-              <div className="text-[11px] text-[#687379]">Total Rows</div>
+            <div className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3">
+              <div className="text-[11px] text-[#64748b]">Total Rows</div>
               <div className="font-mono-tabular text-lg font-bold">{preview.report.total_rows}</div>
             </div>
-            <div className="rounded-lg border border-[#bbf7d0] bg-[#ecfdf3] p-3">
-              <div className="text-[11px] text-[#15803d]">Valid Rows</div>
-              <div className="font-mono-tabular text-lg font-bold text-[#15803d]">
+            <div className="rounded-lg border border-[#bfdbfe] bg-[#eff6ff] p-3">
+              <div className="text-[11px] text-[#2563eb]">Valid Rows</div>
+              <div className="font-mono-tabular text-lg font-bold text-[#2563eb]">
                 {preview.report.valid_rows}
               </div>
             </div>
             <div className="rounded-lg border border-[#fde68a] bg-[#fef3c7] p-3">
-              <div className="text-[11px] text-[#b45309]">Duplicate Candidates</div>
-              <div className="font-mono-tabular text-lg font-bold text-[#b45309]">
+              <div className="text-[11px] text-[#d97706]">Duplicate Candidates</div>
+              <div className="font-mono-tabular text-lg font-bold text-[#d97706]">
                 {preview.report.duplicate_rows}
               </div>
             </div>
@@ -249,14 +249,14 @@ export default function ImportsPage() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[680px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[#e1e3dc] text-[#687379]">
+                <tr className="border-b border-[#e2e8f0] text-[#64748b]">
                   <th className="py-2 pr-3">Row</th>
                   <th className="py-2 pr-3">Normalized Contact</th>
                   <th className="py-2 pr-3">Score</th>
                   <th className="py-2 pr-3">Status &amp; Warnings</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#eaece6]">
+              <tbody className="divide-y divide-[#f1f5f9]">
                 {preview.rows.map((r) => (
                   <tr key={r.row_number}>
                     <td className="py-2.5 pr-3 font-mono-tabular">#{r.row_number}</td>
@@ -264,12 +264,12 @@ export default function ImportsPage() {
                       <div className="font-bold">
                         {r.normalized.first_name} {r.normalized.last_name}
                       </div>
-                      <div className="text-[11px] text-[#687379]">
+                      <div className="text-[11px] text-[#64748b]">
                         {r.normalized.email} · {r.normalized.phone ?? 'No phone'} ·{' '}
                         {r.normalized.company_name ?? 'No company'}
                       </div>
                     </td>
-                    <td className="py-2.5 pr-3 font-mono-tabular font-bold text-[#15803d]">
+                    <td className="py-2.5 pr-3 font-mono-tabular font-bold text-[#2563eb]">
                       {r.score} ({r.priority_tier})
                     </td>
                     <td className="py-2.5">
@@ -279,12 +279,12 @@ export default function ImportsPage() {
                           {r.errors.join(', ')}
                         </span>
                       ) : r.duplicate_candidates.length > 0 ? (
-                        <span className="inline-flex items-center gap-1 text-[#b45309]">
+                        <span className="inline-flex items-center gap-1 text-[#d97706]">
                           <AlertTriangle className="h-3.5 w-3.5" />
                           Duplicate ({r.duplicate_candidates[0].match_type})
                         </span>
                       ) : (
-                        <span className="font-semibold text-[#15803d]">Ready to import</span>
+                        <span className="font-semibold text-[#2563eb]">Ready to import</span>
                       )}
                     </td>
                   </tr>
@@ -295,12 +295,12 @@ export default function ImportsPage() {
         </section>
       )}
 
-      <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-        <h2 className="text-base font-bold text-[#11181c]">Import Batch History</h2>
+      <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+        <h2 className="text-base font-bold text-[#0f172a]">Import Batch History</h2>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e1e3dc] text-[#687379]">
+              <tr className="border-b border-[#e2e8f0] text-[#64748b]">
                 <th className="py-2">File</th>
                 <th className="py-2">Status</th>
                 <th className="py-2">Imported</th>
@@ -309,15 +309,15 @@ export default function ImportsPage() {
                 <th className="py-2">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eaece6]">
+            <tbody className="divide-y divide-[#f1f5f9]">
               {(jobsQuery.data?.data ?? []).map((j) => (
                 <tr key={j.id}>
                   <td className="py-2.5 font-semibold">{j.filename}</td>
-                  <td className="py-2.5 font-bold uppercase text-[#15803d]">{j.status}</td>
+                  <td className="py-2.5 font-bold uppercase text-[#2563eb]">{j.status}</td>
                   <td className="py-2.5 font-mono-tabular">{j.imported_count}</td>
                   <td className="py-2.5 font-mono-tabular">{j.skipped_duplicates}</td>
                   <td className="py-2.5 font-mono-tabular">{j.error_count}</td>
-                  <td className="py-2.5 text-[#687379]">
+                  <td className="py-2.5 text-[#64748b]">
                     {new Date(j.created_at).toLocaleString()}
                   </td>
                 </tr>

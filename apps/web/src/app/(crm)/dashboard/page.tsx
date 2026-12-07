@@ -86,7 +86,7 @@ export default function DashboardPage() {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[1, 2, 3, 4].map((i) => (
-          <div key={i} className="h-32 animate-pulse rounded-xl border border-[#e1e3dc] bg-white" />
+          <div key={i} className="h-32 animate-pulse rounded-xl border border-[#e2e8f0] bg-white" />
         ))}
       </div>
     );
@@ -107,12 +107,12 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="FastAPI Sales Intelligence"
+        eyebrow="Revenue Intelligence"
         title="Revenue &amp; Forecasting Dashboard"
         description="Live weighted pipeline, reproducible sales velocity, and explainable lead priority rankings."
         actions={
           <>
-            <StatusPill label={`Engine: ${intelligence.source}`} tone="emerald" />
+            <StatusPill label={`Engine: ${intelligence.source}`} tone="cobalt" />
             <StatusPill label={cached ? 'Cache Hit' : 'Live SQL + Python'} tone="carbon" />
           </>
         }
@@ -120,55 +120,55 @@ export default function DashboardPage() {
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#687379]">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748b]">
             <span>Weighted Open Pipeline</span>
-            <TrendingUp className="h-4 w-4 text-[#15803d]" />
+            <TrendingUp className="h-4 w-4 text-[#2563eb]" />
           </div>
-          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#11181c]">
+          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#0f172a]">
             {fmtCurrency(forecast.weighted_open_pipeline)}
           </div>
-          <div className="mt-1 text-xs text-[#434e54]">
+          <div className="mt-1 text-xs text-[#475569]">
             Committed (&ge;70%):{' '}
-            <span className="font-mono-tabular font-bold text-[#15803d]">
+            <span className="font-mono-tabular font-bold text-[#2563eb]">
               {fmtCurrency(forecast.committed_pipeline)}
             </span>
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#687379]">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748b]">
             <span>Closed Won + Projected</span>
-            <Briefcase className="h-4 w-4 text-[#15803d]" />
+            <Briefcase className="h-4 w-4 text-[#2563eb]" />
           </div>
-          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#15803d]">
+          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#2563eb]">
             {fmtCurrency(forecast.total_projected_revenue)}
           </div>
-          <div className="mt-1 text-xs text-[#434e54]">
+          <div className="mt-1 text-xs text-[#475569]">
             Won: {fmtCurrency(forecast.closed_won_revenue)} · Lost excl:{' '}
             {fmtCurrency(forecast.closed_lost_excluded)}
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e1e3dc] bg-white p-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#687379]">
+        <div className="rounded-xl border border-[#e2e8f0] bg-white p-5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#64748b]">
             <span>Monthly Sales Velocity</span>
-            <Gauge className="h-4 w-4 text-[#b45309]" />
+            <Gauge className="h-4 w-4 text-[#d97706]" />
           </div>
-          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#11181c]">
+          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#0f172a]">
             {fmtCurrency(sales_velocity.monthly_velocity)}
           </div>
-          <div className="mt-1 text-xs text-[#434e54]">
+          <div className="mt-1 text-xs text-[#475569]">
             Win rate {sales_velocity.win_rate_pct}% · Cycle {sales_velocity.average_sales_cycle_days}d
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#e1e3dc] bg-[#11181c] p-5 text-white">
+        <div className="rounded-xl border border-[#e2e8f0] bg-[#0f172a] p-5 text-white">
           <div className="flex items-center justify-between text-xs font-semibold text-[#9ca3af]">
             <span>Active Workspace Queue</span>
-            <ListTodo className="h-4 w-4 text-[#4ade80]" />
+            <ListTodo className="h-4 w-4 text-[#3b82f6]" />
           </div>
-          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#4ade80]">
+          <div className="mt-2 font-mono-tabular text-2xl font-extrabold text-[#3b82f6]">
             {summary.hot_leads} Hot Leads
           </div>
           <div className="mt-1 text-xs text-[#cbd2d6]">
@@ -180,17 +180,17 @@ export default function DashboardPage() {
 
       {/* Funnel & Velocity Math */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5 lg:col-span-7">
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5 lg:col-span-7">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-bold text-[#11181c]">
+              <h2 className="text-base font-bold text-[#0f172a]">
                 Pipeline Stage Funnel &amp; Weighted Value
               </h2>
-              <p className="text-xs text-[#687379]">
+              <p className="text-xs text-[#64748b]">
                 Stage conversion metrics with Closed-Lost excluded from forecasts.
               </p>
             </div>
-            <BarChart3 className="h-5 w-5 text-[#15803d]" />
+            <BarChart3 className="h-5 w-5 text-[#2563eb]" />
           </div>
 
           <div className="mt-5 space-y-3.5">
@@ -199,19 +199,19 @@ export default function DashboardPage() {
               return (
                 <div key={stage.stage_id} className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-[#11181c]">
+                    <span className="font-bold text-[#0f172a]">
                       {stage.stage_name}{' '}
-                      <span className="font-normal text-[#687379]">
+                      <span className="font-normal text-[#64748b]">
                         ({stage.opportunity_count} deals · {stage.probability}%)
                       </span>
                     </span>
-                    <span className="font-mono-tabular font-semibold text-[#15803d]">
+                    <span className="font-mono-tabular font-semibold text-[#2563eb]">
                       {fmtCurrency(stage.total_amount)} gross / {fmtCurrency(stage.weighted_amount)} wtd
                     </span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#eaece6]">
+                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#f1f5f9]">
                     <div
-                      className="h-full rounded-full bg-[#15803d] transition-all"
+                      className="h-full rounded-full bg-[#2563eb] transition-all"
                       style={{ width: `${Math.max(pctWidth, stage.opportunity_count > 0 ? 6 : 0)}%` }}
                     />
                   </div>
@@ -221,49 +221,49 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5 lg:col-span-5">
-          <h2 className="text-base font-bold text-[#11181c]">
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5 lg:col-span-5">
+          <h2 className="text-base font-bold text-[#0f172a]">
             Reproducible Velocity Assumptions
           </h2>
-          <p className="mt-1 text-xs text-[#687379]">
+          <p className="mt-1 text-xs text-[#64748b]">
             Auditable inputs powering sales velocity &amp; forecast calculations.
           </p>
 
-          <div className="mt-4 rounded-lg border border-[#d6d9d0] bg-[#11181c] p-3 font-mono-tabular text-[11px] text-[#86efac]">
+          <div className="mt-4 rounded-lg border border-[#cbd5e1] bg-[#0f172a] p-3 font-mono-tabular text-[11px] text-[#93c5fd]">
             {sales_velocity.formula}
           </div>
 
           <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
-            <div className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3">
-              <dt className="text-[#687379]">Open Opps</dt>
+            <div className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3">
+              <dt className="text-[#64748b]">Open Opps</dt>
               <dd className="mt-0.5 font-mono-tabular text-base font-bold">
                 {sales_velocity.open_opportunities_count}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3">
-              <dt className="text-[#687379]">Avg Deal Size</dt>
+            <div className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3">
+              <dt className="text-[#64748b]">Avg Deal Size</dt>
               <dd className="mt-0.5 font-mono-tabular text-base font-bold">
                 {fmtCurrency(sales_velocity.average_deal_value)}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3">
-              <dt className="text-[#687379]">Win Rate</dt>
+            <div className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3">
+              <dt className="text-[#64748b]">Win Rate</dt>
               <dd className="mt-0.5 font-mono-tabular text-base font-bold">
                 {sales_velocity.win_rate_pct}%
               </dd>
             </div>
-            <div className="rounded-lg border border-[#e1e3dc] bg-[#ecfdf3] p-3">
-              <dt className="text-[#15803d]">Annualized Velocity</dt>
-              <dd className="mt-0.5 font-mono-tabular text-base font-bold text-[#15803d]">
+            <div className="rounded-lg border border-[#e2e8f0] bg-[#eff6ff] p-3">
+              <dt className="text-[#2563eb]">Annualized Velocity</dt>
+              <dd className="mt-0.5 font-mono-tabular text-base font-bold text-[#2563eb]">
                 {fmtCurrency(sales_velocity.annualized_velocity)}
               </dd>
             </div>
           </dl>
 
-          <ul className="mt-4 space-y-1.5 text-xs text-[#434e54]">
+          <ul className="mt-4 space-y-1.5 text-xs text-[#475569]">
             {sales_velocity.assumptions.map((a) => (
               <li key={a} className="flex items-start gap-2">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b45309]" />
+                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#d97706]" />
                 <span>{a}</span>
               </li>
             ))}
@@ -272,19 +272,19 @@ export default function DashboardPage() {
       </div>
 
       {/* Lead Priority Queue */}
-      <section className="rounded-xl border border-[#e1e3dc] bg-white p-5">
+      <section className="rounded-xl border border-[#e2e8f0] bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-bold text-[#11181c]">
+            <h2 className="text-base font-bold text-[#0f172a]">
               Explainable Lead Priority Queue
             </h2>
-            <p className="text-xs text-[#687379]">
+            <p className="text-xs text-[#64748b]">
               Active non-converted leads ranked with transparent scoring factors.
             </p>
           </div>
           <Link
             href="/leads"
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#15803d] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#2563eb] hover:underline"
           >
             Manage all leads <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -293,7 +293,7 @@ export default function DashboardPage() {
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
             <thead>
-              <tr className="border-b border-[#e1e3dc] text-[#687379]">
+              <tr className="border-b border-[#e2e8f0] text-[#64748b]">
                 <th className="pb-2.5 font-semibold">Lead</th>
                 <th className="pb-2.5 font-semibold">Company</th>
                 <th className="pb-2.5 font-semibold">Score / Tier</th>
@@ -301,22 +301,22 @@ export default function DashboardPage() {
                 <th className="pb-2.5 font-semibold">Recommended Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eaece6]">
+            <tbody className="divide-y divide-[#f1f5f9]">
               {lead_priorities.map((lead) => (
-                <tr key={lead.id} className="hover:bg-[#f8f9f6]">
+                <tr key={lead.id} className="hover:bg-[#f8fafc]">
                   <td className="py-3 pr-3">
-                    <div className="font-bold text-[#11181c]">{lead.full_name}</div>
-                    <div className="text-[11px] text-[#687379]">{lead.email}</div>
+                    <div className="font-bold text-[#0f172a]">{lead.full_name}</div>
+                    <div className="text-[11px] text-[#64748b]">{lead.email}</div>
                   </td>
-                  <td className="py-3 pr-3 text-[#434e54]">{lead.company_name ?? '—'}</td>
+                  <td className="py-3 pr-3 text-[#475569]">{lead.company_name ?? '—'}</td>
                   <td className="py-3 pr-3">
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono-tabular text-[11px] font-bold ${
                         lead.priority_tier === 'Hot'
-                          ? 'bg-[#fef3c7] text-[#b45309]'
+                          ? 'bg-[#fef3c7] text-[#d97706]'
                           : lead.priority_tier === 'Warm'
-                          ? 'bg-[#ecfdf3] text-[#15803d]'
-                          : 'bg-[#eaece6] text-[#434e54]'
+                          ? 'bg-[#eff6ff] text-[#2563eb]'
+                          : 'bg-[#f1f5f9] text-[#475569]'
                       }`}
                     >
                       {lead.priority_tier === 'Hot' && <Flame className="h-3 w-3" />}
@@ -328,19 +328,19 @@ export default function DashboardPage() {
                       {lead.top_factors.map((f) => (
                         <span
                           key={f}
-                          className="rounded border border-[#e1e3dc] bg-[#f8f9f6] px-1.5 py-0.5 text-[11px] text-[#434e54]"
+                          className="rounded border border-[#e2e8f0] bg-[#f8fafc] px-1.5 py-0.5 text-[11px] text-[#475569]"
                         >
                           {f}
                         </span>
                       ))}
                     </div>
                   </td>
-                  <td className="py-3 text-[#434e54]">{lead.recommended_action}</td>
+                  <td className="py-3 text-[#475569]">{lead.recommended_action}</td>
                 </tr>
               ))}
               {lead_priorities.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-[#687379]">
+                  <td colSpan={5} className="py-6 text-center text-[#64748b]">
                     No active leads remaining in queue.
                   </td>
                 </tr>

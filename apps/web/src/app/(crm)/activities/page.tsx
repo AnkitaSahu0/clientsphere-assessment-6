@@ -80,8 +80,8 @@ export default function ActivitiesPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5 lg:col-span-5">
-          <h2 className="text-base font-bold text-[#11181c]">Tasks Queue</h2>
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5 lg:col-span-5">
+          <h2 className="text-base font-bold text-[#0f172a]">Tasks Queue</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -94,12 +94,12 @@ export default function ActivitiesPage() {
               placeholder="New follow-up task..."
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
-              className="flex-1 rounded-lg border border-[#cfd3c8] px-3 py-2 text-xs"
+              className="flex-1 rounded-lg border border-[#cbd5e1] px-3 py-2 text-xs"
             />
             <select
               value={taskPriority}
               onChange={(e) => setTaskPriority(e.target.value)}
-              className="rounded-lg border border-[#cfd3c8] px-2 py-2 text-xs"
+              className="rounded-lg border border-[#cbd5e1] px-2 py-2 text-xs"
             >
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -108,7 +108,7 @@ export default function ActivitiesPage() {
             </select>
             <button
               type="submit"
-              className="inline-flex items-center rounded-lg bg-[#15803d] px-3 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center rounded-lg bg-[#2563eb] px-3 py-2 text-xs font-semibold text-white"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -120,25 +120,25 @@ export default function ActivitiesPage() {
               return (
                 <div
                   key={task.id}
-                  className="flex items-start gap-3 rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3 text-xs"
+                  className="flex items-start gap-3 rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3 text-xs"
                 >
                   <button
                     type="button"
                     aria-label={`Toggle ${task.title}`}
                     onClick={() => toggleTaskMutation.mutate(task)}
-                    className="mt-0.5 text-[#15803d]"
+                    className="mt-0.5 text-[#2563eb]"
                   >
                     {done ? (
-                      <CheckCircle2 className="h-4 w-4 text-[#15803d]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#2563eb]" />
                     ) : (
                       <Circle className="h-4 w-4" />
                     )}
                   </button>
                   <div className="min-w-0 flex-1">
-                    <div className={`font-bold ${done ? 'line-through text-[#687379]' : 'text-[#11181c]'}`}>
+                    <div className={`font-bold ${done ? 'line-through text-[#64748b]' : 'text-[#0f172a]'}`}>
                       {task.title}
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#687379]">
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[#64748b]">
                       <StatusPill
                         label={task.priority}
                         tone={task.priority === 'urgent' || task.priority === 'high' ? 'amber' : 'neutral'}
@@ -158,25 +158,25 @@ export default function ActivitiesPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#e1e3dc] bg-white p-5 lg:col-span-7">
-          <h2 className="text-base font-bold text-[#11181c]">Recent Activity Timeline</h2>
+        <section className="rounded-xl border border-[#e2e8f0] bg-white p-5 lg:col-span-7">
+          <h2 className="text-base font-bold text-[#0f172a]">Recent Activity Timeline</h2>
           <div className="mt-4 space-y-2.5">
             {activities.map((a) => (
               <div
                 key={a.id}
-                className="rounded-lg border border-[#e1e3dc] bg-[#f8f9f6] p-3.5 text-xs"
+                className="rounded-lg border border-[#e2e8f0] bg-[#f8fafc] p-3.5 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <StatusPill label={a.activity_type} tone="carbon" />
-                    <span className="font-bold text-[#11181c]">{a.subject}</span>
+                    <span className="font-bold text-[#0f172a]">{a.subject}</span>
                   </div>
-                  <span className="text-[11px] text-[#687379]">
+                  <span className="text-[11px] text-[#64748b]">
                     {new Date(a.occurred_at).toLocaleString()}
                   </span>
                 </div>
-                {a.body && <p className="mt-1.5 text-[#434e54]">{a.body}</p>}
-                <div className="mt-1 text-[11px] text-[#687379]">
+                {a.body && <p className="mt-1.5 text-[#475569]">{a.body}</p>}
+                <div className="mt-1 text-[11px] text-[#64748b]">
                   Entity: {a.entity_type} · Logged by {a.created_by_name ?? 'System / Webhook'}
                 </div>
               </div>
