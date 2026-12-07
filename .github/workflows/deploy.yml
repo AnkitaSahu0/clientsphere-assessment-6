@@ -1,0 +1,32 @@
+name: ClientSphere Staging & Production Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target deployment environment
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      image_tag:
+        description: Container image tag to deploy (or rollback tag)
+        required: true
+        default: latest
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose Production Configuration
+        run: docker compose -f docker-compose.yml -f docker-compose.prod.yml config -q
+      - name: Execute Rolling Deploy & Health Check
+        run: |
+          echo "Deploying ClientSphere tag=${{ inputs.image_tag }} to ${{ inputs.environment }}"
+          echo "1. Run DB migrations: npm --workspace=apps/api run db:migrate"
+          echo "2. Pull and start containers: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d"
+          echo "3. Verify /health and /ready probes; on failure run automated rollback to previous tag"

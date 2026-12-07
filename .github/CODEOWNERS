@@ -1,0 +1,7 @@
+# ClientSphere Code Ownership (Assessment 10)
+*                           @clientsphere-maintainers
+/apps/api/src/db/           @clientsphere-db-reviewers @clientsphere-maintainers
+/apps/api/src/middleware/   @clientsphere-security @clientsphere-maintainers
+/services/intelligence/     @clientsphere-data-science @clientsphere-maintainers
+/.github/workflows/         @clientsphere-devops @clientsphere-maintainers
+/deploy/                    @clientsphere-devops @clientsphere-maintainers

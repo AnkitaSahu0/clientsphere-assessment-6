@@ -1,0 +1,52 @@
+# Production override: isolates Postgres, Redis, and FastAPI on private internal network
+# and exposes traffic strictly through Nginx TLS reverse proxy.
+services:
+  postgres:
+    ports: []
+    networks:
+      - internal
+
+  redis:
+    ports: []
+    networks:
+      - internal
+
+  intelligence:
+    ports: []
+    networks:
+      - internal
+
+  api:
+    ports: []
+    networks:
+      - internal
+      - edge
+
+  worker:
+    networks:
+      - internal
+
+  web:
+    ports: []
+    networks:
+      - edge
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      - web
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/clientsphere.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    networks:
+      - edge
+
+networks:
+  internal:
+    internal: true
+  edge:

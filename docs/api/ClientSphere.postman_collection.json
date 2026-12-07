@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "ClientSphere Enterprise CRM API",
+    "_postman_id": "a6f7f10c-9d21-4f9e-b1c2-000000000006",
+    "description": "Complete API collection for ClientSphere Enterprise CRM (Auth, Leads, Contacts, Companies, Opportunities, Imports, Automations, Integrations, Analytics).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "leadCaptureKey", "value": "dev-lead-capture-key" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/v1/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"elena.vance@clientsphere.io\",\n  \"password\": \"ClientSphere#2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Leads - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/v1/leads?page=1&limit=20"
+      }
+    },
+    {
+      "name": "Leads - Convert Atomic",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/v1/leads/{{leadId}}/convert",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"opportunityTitle\": \"Enterprise Expansion\",\n  \"amount\": 125000\n}"
+        }
+      }
+    },
+    {
+      "name": "Contacts - Link Second Company (M:N)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/v1/contacts/{{contactId}}/companies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyId\": \"55555555-5555-4555-8555-555555555502\",\n  \"roleTitle\": \"Advisory Board\",\n  \"isPrimary\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "Opportunities - Move Stage",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/v1/opportunities/{{opportunityId}}/stage",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"stageId\": \"44444444-4444-4444-8444-444444444504\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Imports - Preview CSV",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/v1/imports/preview",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"filename\": \"sample.csv\",\n  \"csvContent\": \"first_name,last_name,email,company_name,job_title,source,estimated_budget\\nElena,Rostova,elena@apexfreight.com,Apex Freight,VP Supply Chain,inbound_demo,145000\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Analytics - Sales Intelligence",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+        "url": "{{baseUrl}}/api/v1/analytics/intelligence"
+      }
+    },
+    {
+      "name": "Integrations - External Lead Capture",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "X-API-Key", "value": "{{leadCaptureKey}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/api/v1/integrations/lead-capture",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Maya\",\n  \"lastName\": \"Lin\",\n  \"email\": \"maya.lin@vertexrobotics.io\",\n  \"companyName\": \"Vertex Robotics\",\n  \"jobTitle\": \"VP Operations\",\n  \"marketingConsent\": true\n}"
+        }
+      }
+    }
+  ]
+}

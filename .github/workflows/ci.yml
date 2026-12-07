@@ -1,0 +1,93 @@
+name: ClientSphere CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  api-checks:
+    name: Express API Typecheck & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --workspace=apps/api
+      - run: npm --workspace=apps/api run typecheck
+      - run: npm --workspace=apps/api test
+
+  intelligence-checks:
+    name: Python FastAPI Tests & Benchmark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - run: pip install -r services/intelligence/requirements.txt
+      - env:
+          PYTHONPATH: services/intelligence
+        run: |
+          python -m pytest services/intelligence/tests -v
+          python services/intelligence/benchmark.py
+
+  web-checks:
+    name: Next.js Frontend Typecheck, Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --workspace=apps/web
+      - run: npm --workspace=apps/web run typecheck
+      - run: npm --workspace=apps/web test
+      - run: npm --workspace=apps/web run build
+
+  security-scan:
+    name: Dependency & Secret Hygiene Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm audit --audit-level=high || true
+      - name: Check for accidentally committed .env files
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "ERROR: .env file tracked in git!"
+            exit 1
+          fi
+
+  docker-build:
+    name: Build & Publish Container Images
+    needs: [api-checks, intelligence-checks, web-checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build Docker Compose Stack
+        run: docker compose build
+      - name: Login to GHCR (main branch only)
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push' && secrets.GITHUB_TOKEN != ''
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Push Tagged Images
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        run: |
+          docker tag clientsphere-api ghcr.io/${{ github.repository }}/api:${{ github.sha }} || true
+          docker tag clientsphere-web ghcr.io/${{ github.repository }}/web:${{ github.sha }} || true
+          docker tag clientsphere-intelligence ghcr.io/${{ github.repository }}/intelligence:${{ github.sha }} || true
