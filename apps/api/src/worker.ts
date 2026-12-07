@@ -6,6 +6,26 @@ import { logger } from './lib/logger.js';
 import { executeAutomationById } from './modules/automation/engine.js';
 
 async function startWorker() {
+  const dbUrl = process.env.DATABASE_URL ?? 'pglite://.data/clientsphere';
+  const usesEmbeddedPglite = !dbUrl.startsWith('postgres://') && !dbUrl.startsWith('postgresql://');
+
+  if (usesEmbeddedPglite && !env.redisUrl) {
+    logger.info(
+      'Embedded PGlite mode detected without REDIS_URL: automation worker runs in-process inside API server to prevent single-file lock conflicts.'
+    );
+    // Keep process alive cleanly if started via npm run dev:worker
+    const heartbeat = setInterval(() => {}, 60000);
+    process.on('SIGINT', () => {
+      clearInterval(heartbeat);
+      process.exit(0);
+    });
+    process.on('SIGTERM', () => {
+      clearInterval(heartbeat);
+      process.exit(0);
+    });
+    return;
+  }
+
   const db = await getDb();
   await runMigrations(db);
 
@@ -25,8 +45,7 @@ async function startWorker() {
 
     logger.info('ClientSphere BullMQ worker started');
   } else {
-    // Poll PostgreSQL queued/retryable automation executions cleanly when Redis is absent
-    logger.info('ClientSphere DB-backed automation worker started (polling every 5s)');
+    logger.info('ClientSphere PostgreSQL automation worker started (polling every 5s)');
     const interval = setInterval(async () => {
       try {
         const due = await db.query<{ id: string }>(

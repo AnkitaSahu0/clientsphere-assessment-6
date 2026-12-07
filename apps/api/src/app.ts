@@ -53,9 +53,24 @@ export function createApp() {
   const app = express();
 
   app.use(helmet({ contentSecurityPolicy: false }));
+  const allowedOrigins = new Set(
+    env.corsOrigin.split(',').map((s) => s.trim()).filter(Boolean)
+  );
+  if (env.nodeEnv !== 'production') {
+    allowedOrigins.add('http://localhost:3000');
+    allowedOrigins.add('http://127.0.0.1:3000');
+    allowedOrigins.add('http://localhost:3001');
+    allowedOrigins.add('http://127.0.0.1:3001');
+  }
   app.use(
     cors({
-      origin: env.corsOrigin.split(',').map((s) => s.trim()),
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.has(origin)) {
+          callback(null, true);
+        } else {
+          callback(null, false);
+        }
+      },
       credentials: true,
     })
   );

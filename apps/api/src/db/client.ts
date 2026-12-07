@@ -1,7 +1,13 @@
-import { Pool, PoolClient, QueryResultRow } from 'pg';
+import { Pool, type PoolClient, type QueryResultRow } from 'pg';
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+// Resolves deterministically to the repository root (e:\Assessment-6) from both src/db and dist/db
+const REPO_ROOT = path.resolve(__dirname, '../../../..');
 
 export interface QueryResult<T extends QueryResultRow = Record<string, unknown>> {
   rows: T[];
@@ -87,7 +93,8 @@ function createPgliteDriver(dataDir: string): DatabaseDriver {
   if (dataDir === 'memory://') {
     pg = new PGlite();
   } else {
-    const resolved = path.resolve(process.cwd(), dataDir);
+    const cleaned = dataDir.replace(/^(\.\.[/\\])+/, '');
+    const resolved = path.isAbsolute(cleaned) ? cleaned : path.resolve(REPO_ROOT, cleaned);
     fs.mkdirSync(path.dirname(resolved), { recursive: true });
     pg = new PGlite(resolved);
   }
@@ -104,7 +111,6 @@ function createPgliteDriver(dataDir: string): DatabaseDriver {
       await pg.exec(sql);
     },
     async withTransaction<T>(fn: (client: DbClient) => Promise<T>) {
-      // Serialize PGlite transactions safely across concurrent async callers
       const release = txLock;
       let unlock!: () => void;
       txLock = new Promise<void>((resolve) => {
@@ -150,7 +156,7 @@ export async function getDb(overrideUrl?: string): Promise<DatabaseDriver> {
     return activeDriver;
   }
 
-  const dbUrl = overrideUrl ?? process.env.DATABASE_URL ?? 'pglite://../../.data/clientsphere';
+  const dbUrl = overrideUrl ?? process.env.DATABASE_URL ?? 'pglite://.data/clientsphere';
   let driver: DatabaseDriver;
 
   if (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://')) {
