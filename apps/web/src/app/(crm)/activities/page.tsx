@@ -168,7 +168,7 @@ export default function ActivitiesPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <StatusPill label={a.activity_type} tone="carbon" />
+                    <StatusPill label={a.activity_type} tone="obsidian" />
                     <span className="font-bold text-[#0f172a]">{a.subject}</span>
                   </div>
                   <span className="text-[11px] text-[#64748b]">

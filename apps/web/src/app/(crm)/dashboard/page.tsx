@@ -113,7 +113,7 @@ export default function DashboardPage() {
         actions={
           <>
             <StatusPill label={`Engine: ${intelligence.source}`} tone="cobalt" />
-            <StatusPill label={cached ? 'Cache Hit' : 'Live SQL + Python'} tone="carbon" />
+            <StatusPill label={cached ? 'Cache Hit' : 'Live SQL + Python'} tone="obsidian" />
           </>
         }
       />
