@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/components/Providers';
+import { getApiBaseUrl } from '@/lib/api';
 
 const NAV_ITEMS = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -64,7 +65,7 @@ export default function CrmLayout({ children }: { children: React.ReactNode }) {
     );
   }
 
-  const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
+  const apiBase = getApiBaseUrl();
 
   const SidebarContent = (
     <div className="flex h-full flex-col justify-between bg-[#070b14] text-white">

@@ -156,7 +156,8 @@ export async function getDb(overrideUrl?: string): Promise<DatabaseDriver> {
     return activeDriver;
   }
 
-  const dbUrl = overrideUrl ?? process.env.DATABASE_URL ?? 'pglite://.data/clientsphere';
+  const defaultLocal = process.env.VERCEL ? 'pglite:///tmp/clientsphere' : 'pglite://.data/clientsphere';
+  const dbUrl = overrideUrl ?? process.env.DATABASE_URL ?? defaultLocal;
   let driver: DatabaseDriver;
 
   if (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://')) {

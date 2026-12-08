@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/components/Providers';
+import { getApiBaseUrl } from '@/lib/api';
 
 const PIPELINE_STAGES = [
   {
@@ -170,7 +171,7 @@ export default function HomePage() {
 
   const stage = PIPELINE_STAGES[stageIdx];
   const persona = PERSONAS[personaIdx];
-  const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
+  const apiBase = getApiBaseUrl();
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#0f172a]">
