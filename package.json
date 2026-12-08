@@ -14,7 +14,7 @@
     "dev:intelligence": "python -m uvicorn app.main:app --app-dir services/intelligence --host 127.0.0.1 --port 8000 --reload",
     "db:migrate": "npm --workspace=apps/api run db:migrate",
     "db:seed": "npm --workspace=apps/api run db:seed",
-    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "build": "npm --workspace=apps/api run compile && npm --workspace=apps/web run build",
     "test:api": "npm --workspace=apps/api test",
     "test:web": "npm --workspace=apps/web test",
     "test:intelligence": "python -m pytest services/intelligence/tests -v",

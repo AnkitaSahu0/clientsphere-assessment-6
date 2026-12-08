@@ -5,7 +5,7 @@ COPY apps/api/package.json ./apps/api/
 RUN npm install --workspace=apps/api --no-audit --no-fund
 COPY apps/api ./apps/api
 COPY docs/api ./docs/api
-RUN npm --workspace=apps/api run build
+RUN npm --workspace=apps/api run compile
 
 FROM node:22-alpine AS runner
 WORKDIR /app/apps/api
