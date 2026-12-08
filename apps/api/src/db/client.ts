@@ -2,10 +2,7 @@ import { Pool, type PoolClient, type QueryResultRow } from 'pg';
 import { PGlite } from '@electric-sql/pglite';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 // Resolves deterministically to the repository root (e:\Assessment-6) from both src/db and dist/db
 const REPO_ROOT = path.resolve(__dirname, '../../../..');
 

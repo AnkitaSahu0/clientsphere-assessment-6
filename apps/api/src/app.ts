@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -26,9 +25,6 @@ import { automationRouter } from './modules/automation/automation.routes.js';
 import { integrationsRouter } from './modules/integrations/integrations.routes.js';
 import { analyticsRouter } from './modules/analytics/analytics.routes.js';
 import { adminRouter } from './modules/admin/admin.routes.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 function loadOpenApiSpec(): Record<string, unknown> {
   const candidates = [
@@ -56,6 +52,15 @@ export function createApp() {
   const allowedOrigins = new Set(
     env.corsOrigin.split(',').map((s) => s.trim()).filter(Boolean)
   );
+  for (const host of [
+    process.env.VERCEL_URL,
+    process.env.VERCEL_BRANCH_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]) {
+    if (host) {
+      allowedOrigins.add(`https://${host}`);
+    }
+  }
   if (env.nodeEnv !== 'production') {
     allowedOrigins.add('http://localhost:3000');
     allowedOrigins.add('http://127.0.0.1:3000');

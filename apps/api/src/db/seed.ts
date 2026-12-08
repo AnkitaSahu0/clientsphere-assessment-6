@@ -1,11 +1,8 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { DatabaseDriver, getDb } from './client.js';
 import { runMigrations } from './migrate.js';
-
-const __filename = fileURLToPath(import.meta.url);
 
 // Deterministic UUIDs so seeding is 100% idempotent
 export const SEED_IDS = {

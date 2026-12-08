@@ -11,6 +11,12 @@ function resolveApiBase(): string {
   ) {
     return '/api/v1';
   }
+  if (
+    typeof window === 'undefined' &&
+    (process.env.VERCEL || process.env.NODE_ENV === 'production')
+  ) {
+    return '/api/v1';
+  }
   return 'http://localhost:4000/api/v1';
 }
 
